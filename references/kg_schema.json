@@ -1,0 +1,40 @@
+{
+  "schema": "weekly-skill.paper_kg_schema/1",
+  "entity_types": [
+    "researcher",
+    "material",
+    "method",
+    "task",
+    "metric",
+    "dataset",
+    "finding",
+    "organism",
+    "gene_or_protein",
+    "disease_or_condition"
+  ],
+  "relation_types": {
+    "uses": {"aliases": ["use", "used", "using", "employs", "applies", "adopts", "utilizes"], "description": "Method or study uses a material, dataset, or tool"},
+    "evaluated_on": {"aliases": ["tested_on", "benchmarked_on", "applied_to"], "description": "Method or model is evaluated on a task or benchmark dataset"},
+    "compares": {"aliases": ["compare", "compared_with", "evaluates_against", "versus"], "description": "Study or method is compared against a baseline or alternative"},
+    "outperforms": {"aliases": ["outperform", "surpasses", "beats", "exceeds", "superior_to"], "description": "Subject achieves better metric than object under stated conditions"},
+    "supports": {"aliases": ["support", "confirms", "validates", "corroborates", "demonstrates"], "description": "Evidence or finding supports a hypothesis or claim"},
+    "contradicts": {"aliases": ["contradict", "refutes", "conflicts_with", "disagrees_with"], "description": "Finding conflicts with prior claim or other evidence"},
+    "causes": {"aliases": ["cause", "induces", "leads_to", "triggers", "produces"], "description": "Subject causally induces object"},
+    "increases": {"aliases": ["increase", "enhances", "elevates", "promotes", "upregulates", "improves"], "description": "Subject increases level, rate, or performance of object"},
+    "decreases": {"aliases": ["decrease", "reduces", "suppresses", "inhibits", "downregulates", "attenuates"], "description": "Subject decreases level or activity of object"},
+    "binds": {"aliases": ["bind", "interacts_with", "recruits", "associates_with"], "description": "Physical or molecular interaction"},
+    "measures": {"aliases": ["measure", "quantifies", "assesses", "evaluates"], "description": "Method or experiment measures a metric or target"},
+    "authored_by": {"aliases": ["written_by", "published_by"], "description": "Work authored by researcher"},
+    "part_of": {"aliases": ["belongs_to", "component_of", "located_in"], "description": "Structural or anatomical containment"},
+    "treats": {"aliases": ["alleviates", "ameliorates", "mitigates"], "description": "Intervention treats or mitigates disease/condition"},
+    "fails_to_affect": {"aliases": ["does_not_affect", "no_effect_on", "unrelated_to"], "description": "Explicitly reported null effect"},
+    "related_to": {"aliases": ["associated_with", "correlates_with"], "description": "Fallback general association when no more specific relation applies"}
+  },
+  "generic_non_merge_terms": [
+    "method", "model", "algorithm", "approach", "system", "framework",
+    "dataset", "benchmark", "baseline", "control", "sample", "samples",
+    "mice", "mouse", "cells", "patients", "cohort", "tissue",
+    "accuracy", "f1", "loss", "score", "performance", "results",
+    "experiment", "study", "paper", "analysis", "evaluation"
+  ]
+}

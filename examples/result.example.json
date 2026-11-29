@@ -1,0 +1,1755 @@
+{
+  "case_id": "ab-dual-paper-kg-01",
+  "status": "success",
+  "case_status": "complete",
+  "overall": "pass",
+  "status_reason": "All KG verification gates passed.",
+  "sources": [
+    {
+      "source_id": "S1",
+      "provenance": {
+        "title": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution",
+        "authors": [
+          "Benyu Liu",
+          "Buqing Ye",
+          "Xiaoxiao Zhu",
+          "Liuliu Yang",
+          "Huimu Li",
+          "Nian Liu",
+          "Pingping Zhu",
+          "Tiankun Lu",
+          "Luyun He",
+          "Yong Tian",
+          "Zusen Fan"
+        ],
+        "year": 2020,
+        "doi": "10.1038/s41467-020-17944-5",
+        "source_file": "paper.pdf",
+        "source_sha256_16": "ce4bab9f89201b9c",
+        "not_reported_fields": [],
+        "source_id": "S1"
+      },
+      "has_pdf_pages": true,
+      "pages": 14,
+      "blocks_count": 958
+    },
+    {
+      "source_id": "S2",
+      "provenance": {
+        "title": null,
+        "authors": null,
+        "year": null,
+        "doi": null,
+        "source_file": "attn.pdf",
+        "source_sha256_16": "7e7171bc8bf668b0",
+        "not_reported_fields": [
+          "title",
+          "authors",
+          "year",
+          "doi"
+        ],
+        "source_id": "S2"
+      },
+      "has_pdf_pages": true,
+      "pages": 15,
+      "blocks_count": 511
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "ENT0001",
+      "canonical_name": "circKcnt2",
+      "aliases": [
+        "mmu_circRNA_012594",
+        "mmu_circ_0000084"
+      ],
+      "type": "gene_or_protein",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "Here we identify a new circular RNA (circRNA) circKcnt2 that is induced in ILC3s during intestinal inﬂammation."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0002",
+      "canonical_name": "NuRD complex",
+      "aliases": [
+        "nucleosome remodeling deacetylase (NuRD) complex"
+      ],
+      "type": "gene_or_protein",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression"
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0003",
+      "canonical_name": "Mbd3",
+      "aliases": [],
+      "type": "gene_or_protein",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p7-b1",
+          "page": 7,
+          "quote": "Mbd3 is a major component of the NuRD complex32."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0004",
+      "canonical_name": "Batf",
+      "aliases": [
+        "Batf promoter"
+      ],
+      "type": "gene_or_protein",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression"
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0005",
+      "canonical_name": "Il17a",
+      "aliases": [
+        "Il17",
+        "IL-17"
+      ],
+      "type": "gene_or_protein",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0006",
+      "canonical_name": "ILC3 activation",
+      "aliases": [
+        "gut ILC3 activation"
+      ],
+      "type": "disease_or_condition",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p1-b3",
+          "page": 1,
+          "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0007",
+      "canonical_name": "innate colitis",
+      "aliases": [
+        "colitis"
+      ],
+      "type": "disease_or_condition",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "circKcnt2−/−Rag1−/−mice develop severe innate colitis following dextran sodium sulfate (DSS) treatments"
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0008",
+      "canonical_name": "Kcnt2",
+      "aliases": [],
+      "type": "gene_or_protein",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p5-b0",
+          "page": 5,
+          "quote": "suggesting Kcnt2 has no inﬂuence on innate colitis induction."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0009",
+      "canonical_name": "Transformer",
+      "aliases": [
+        "Transformer (big)",
+        "Transformer (base model)"
+      ],
+      "type": "method",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p10-b12",
+          "page": 10,
+          "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention"
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0010",
+      "canonical_name": "multi-headed self-attention",
+      "aliases": [
+        "multi-head attention",
+        "self-attention"
+      ],
+      "type": "method",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p10-b12",
+          "page": 10,
+          "quote": "replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0011",
+      "canonical_name": "WMT 2014 English-to-German translation",
+      "aliases": [
+        "English-to-German translation"
+      ],
+      "type": "task",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0012",
+      "canonical_name": "WMT 2014 English-to-French translation",
+      "aliases": [
+        "English-to-French translation"
+      ],
+      "type": "task",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p8-b20",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0013",
+      "canonical_name": "BLEU",
+      "aliases": [
+        "BLEU score"
+      ],
+      "type": "metric",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "establishing a new state-of-the-art BLEU score of 28.4."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0014",
+      "canonical_name": "BerkeleyParser",
+      "aliases": [],
+      "type": "method",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p10-b11",
+          "page": 10,
+          "quote": "the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0015",
+      "canonical_name": "Penn Treebank WSJ",
+      "aliases": [
+        "WSJ training set",
+        "Wall Street Journal (WSJ)"
+      ],
+      "type": "dataset",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p9-b16",
+          "page": 9,
+          "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+        }
+      ]
+    },
+    {
+      "node_id": "ENT0016",
+      "canonical_name": "English constituency parsing",
+      "aliases": [],
+      "type": "task",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p9-b15",
+          "page": 9,
+          "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "REL0001",
+      "source_node": "ENT0001",
+      "target_node": "ENT0003",
+      "relation": "binds",
+      "conditions": "gut lamina propria lymphocyte (LPL) lysates / ILC3s; validated by RNA pulldown and EMSA",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p7-b2",
+          "page": 7,
+          "quote": "Collectively, circKcnt2 directly interacts with Mbd3."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0002",
+      "source_node": "ENT0003",
+      "target_node": "ENT0002",
+      "relation": "part_of",
+      "conditions": "not stated in source",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p7-b1",
+          "page": 7,
+          "quote": "Mbd3 is a major component of the NuRD complex32."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0003",
+      "source_node": "ENT0001",
+      "target_node": "ENT0004",
+      "relation": "decreases",
+      "conditions": "in ILC3s via recruiting NuRD complex onto Batf promoter",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "Mechanistically, circKcnt2, as a nuclear circRNA, recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression; this in turn suppresses Il17 expression and thereby ILC3 inactivation to promote innate colitis resolution."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0004",
+      "source_node": "ENT0004",
+      "target_node": "ENT0005",
+      "relation": "increases",
+      "conditions": "WT ILC3s via luciferase reporter assay",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "In addition, Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0005",
+      "source_node": "ENT0004",
+      "target_node": "ENT0006",
+      "relation": "causes",
+      "conditions": "Batf-/-Rag1-/- mice vs WT Rag1-/- mice",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "Altogether, Batf initiates Il17a expression to induce ILC3 activation leading to colitis induction."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0006",
+      "source_node": "ENT0001",
+      "target_node": "ENT0006",
+      "relation": "decreases",
+      "conditions": "intestinal inflammation / innate colitis resolution",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p1-b3",
+          "page": 1,
+          "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0007",
+      "source_node": "ENT0008",
+      "target_node": "ENT0007",
+      "relation": "fails_to_affect",
+      "conditions": "Kcnt2-/-Rag1-/- mice vs Kcnt2+/+Rag1-/- mice",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "p5-b0",
+          "page": 5,
+          "quote": "suggesting Kcnt2 has no inﬂuence on innate colitis induction."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0008",
+      "source_node": "ENT0009",
+      "target_node": "ENT0010",
+      "relation": "uses",
+      "conditions": "encoder-decoder sequence transduction architecture",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p10-b12",
+          "page": 10,
+          "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0009",
+      "source_node": "ENT0009",
+      "target_node": "ENT0013",
+      "relation": "measures",
+      "conditions": "WMT 2014 English-to-German newstest2014 (Transformer big: 28.4 BLEU)",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0010",
+      "source_node": "ENT0009",
+      "target_node": "ENT0014",
+      "relation": "outperforms",
+      "conditions": "English constituency parsing trained only on WSJ training set of 40K sentences",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p10-b11",
+          "page": 10,
+          "quote": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0011",
+      "source_node": "ENT0009",
+      "target_node": "ENT0015",
+      "relation": "uses",
+      "conditions": "4-layer transformer with dmodel = 1024 on ~40K training sentences",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p9-b16",
+          "page": 9,
+          "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0012",
+      "source_node": "ENT0009",
+      "target_node": "ENT0011",
+      "relation": "related_to",
+      "conditions": "Transformer (big) trained 3.5 days on 8 P100 GPUs achieving 28.4 BLEU",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0013",
+      "source_node": "ENT0009",
+      "target_node": "ENT0012",
+      "relation": "related_to",
+      "conditions": "Transformer (big) achieving 41.0 BLEU at <1/4 training cost with Pdrop = 0.1",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p8-b20",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+        }
+      ]
+    },
+    {
+      "edge_id": "REL0014",
+      "source_node": "ENT0009",
+      "target_node": "ENT0016",
+      "relation": "related_to",
+      "conditions": "generalization experiments on WSJ (40K) and semi-supervised (17M)",
+      "evidence_strength": "direct",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "p9-b15",
+          "page": 9,
+          "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q1",
+      "question": "How does circKcnt2 regulate Batf, Il17a, and ILC3 activation in S1?",
+      "status": "answered",
+      "matched_node_ids": [
+        "ENT0001",
+        "ENT0002",
+        "ENT0003",
+        "ENT0004",
+        "ENT0005",
+        "ENT0006"
+      ],
+      "matched_edge_ids": [
+        "REL0001",
+        "REL0003",
+        "REL0006",
+        "REL0002",
+        "REL0004",
+        "REL0005"
+      ],
+      "answer_summary": "Found 6 node(s) and 6 edge(s) across sources.",
+      "evidence": [
+        {
+          "edge_id": "REL0001",
+          "source_id": "S1",
+          "paragraph_id": "p7-b2",
+          "page": 7,
+          "quote": "Collectively, circKcnt2 directly interacts with Mbd3."
+        },
+        {
+          "edge_id": "REL0002",
+          "source_id": "S1",
+          "paragraph_id": "p7-b1",
+          "page": 7,
+          "quote": "Mbd3 is a major component of the NuRD complex32."
+        },
+        {
+          "edge_id": "REL0003",
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "Mechanistically, circKcnt2, as a nuclear circRNA, recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression; this in turn suppresses Il17 expression and thereby ILC3 inactivation to promote innate colitis resolution."
+        },
+        {
+          "edge_id": "REL0004",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "In addition, Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+        },
+        {
+          "edge_id": "REL0005",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "Altogether, Batf initiates Il17a expression to induce ILC3 activation leading to colitis induction."
+        },
+        {
+          "edge_id": "REL0006",
+          "source_id": "S1",
+          "paragraph_id": "p1-b3",
+          "page": 1,
+          "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+        }
+      ]
+    },
+    {
+      "query_id": "Q2",
+      "question": "What attention mechanism, datasets, tasks, and baselines are linked to Transformer in S2?",
+      "status": "answered",
+      "matched_node_ids": [
+        "ENT0009",
+        "ENT0010",
+        "ENT0011",
+        "ENT0012",
+        "ENT0013",
+        "ENT0014",
+        "ENT0015",
+        "ENT0016"
+      ],
+      "matched_edge_ids": [
+        "REL0008",
+        "REL0009",
+        "REL0010",
+        "REL0011",
+        "REL0012",
+        "REL0013",
+        "REL0014"
+      ],
+      "answer_summary": "Found 8 node(s) and 7 edge(s) across sources.",
+      "evidence": [
+        {
+          "edge_id": "REL0008",
+          "source_id": "S2",
+          "paragraph_id": "p10-b12",
+          "page": 10,
+          "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+        },
+        {
+          "edge_id": "REL0009",
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+        },
+        {
+          "edge_id": "REL0010",
+          "source_id": "S2",
+          "paragraph_id": "p10-b11",
+          "page": 10,
+          "quote": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+        },
+        {
+          "edge_id": "REL0011",
+          "source_id": "S2",
+          "paragraph_id": "p9-b16",
+          "page": 9,
+          "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+        },
+        {
+          "edge_id": "REL0012",
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+        },
+        {
+          "edge_id": "REL0013",
+          "source_id": "S2",
+          "paragraph_id": "p8-b20",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+        },
+        {
+          "edge_id": "REL0014",
+          "source_id": "S2",
+          "paragraph_id": "p9-b15",
+          "page": 9,
+          "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+        }
+      ]
+    },
+    {
+      "query_id": "Q3",
+      "question": "What upstream regulators and downstream targets connect to Batf?",
+      "status": "answered",
+      "matched_node_ids": [
+        "ENT0001",
+        "ENT0004",
+        "ENT0005",
+        "ENT0006"
+      ],
+      "matched_edge_ids": [
+        "REL0003",
+        "REL0004",
+        "REL0005"
+      ],
+      "answer_summary": "Found 4 node(s) and 3 edge(s) across sources.",
+      "evidence": [
+        {
+          "edge_id": "REL0003",
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "Mechanistically, circKcnt2, as a nuclear circRNA, recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression; this in turn suppresses Il17 expression and thereby ILC3 inactivation to promote innate colitis resolution."
+        },
+        {
+          "edge_id": "REL0004",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "In addition, Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+        },
+        {
+          "edge_id": "REL0005",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "Altogether, Batf initiates Il17a expression to induce ILC3 activation leading to colitis induction."
+        }
+      ]
+    }
+  ],
+  "merge_log": [
+    {
+      "kept_node_id": "ENT0001",
+      "merged_label": "mmu_circRNA_012594 / mmu_circ_0000084",
+      "basis": "S1:p2-b4 explicitly maps circKcnt2 to circBase symbols mmu_circRNA_012594 and mmu_circ_0000084."
+    },
+    {
+      "kept_node_id": "ENT0009",
+      "merged_label": "Transformer (big) / Transformer (base model)",
+      "basis": "S2:p8-b19 and S2:p8-b20 evaluate base and big variants of the Transformer architecture."
+    }
+  ],
+  "non_merge_decisions": [
+    {
+      "candidate_label": "model",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "reason": "Generic term 'model' denotes mouse colitis disease models in S1 and neural sequence transduction models in S2; kept separate to avoid cross-domain generic overmerge."
+    },
+    {
+      "candidate_label": "accuracy",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "reason": "Generic evaluation term 'accuracy' / performance metric differs across biomedical assays in S1 and NLP translation benchmarks in S2; kept unmerged."
+    },
+    {
+      "candidate_label": "circKcnt2 vs Kcnt2",
+      "sources": [
+        "S1"
+      ],
+      "reason": "circKcnt2 is the circular RNA that inhibits ILC3 activation, whereas its parental gene Kcnt2 has no influence on innate colitis induction; kept as separate entities."
+    }
+  ],
+  "conflicts": [],
+  "evidence": [
+    {
+      "owner": "ENT0001",
+      "source_id": "S1",
+      "paragraph_id": "p1-b5",
+      "page": 1,
+      "quote": "Here we identify a new circular RNA (circRNA) circKcnt2 that is induced in ILC3s during intestinal inﬂammation."
+    },
+    {
+      "owner": "ENT0002",
+      "source_id": "S1",
+      "paragraph_id": "p1-b5",
+      "page": 1,
+      "quote": "recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression"
+    },
+    {
+      "owner": "ENT0003",
+      "source_id": "S1",
+      "paragraph_id": "p7-b1",
+      "page": 7,
+      "quote": "Mbd3 is a major component of the NuRD complex32."
+    },
+    {
+      "owner": "ENT0004",
+      "source_id": "S1",
+      "paragraph_id": "p1-b5",
+      "page": 1,
+      "quote": "recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression"
+    },
+    {
+      "owner": "ENT0005",
+      "source_id": "S1",
+      "paragraph_id": "p8-b54",
+      "page": 8,
+      "quote": "Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+    },
+    {
+      "owner": "ENT0006",
+      "source_id": "S1",
+      "paragraph_id": "p1-b3",
+      "page": 1,
+      "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+    },
+    {
+      "owner": "ENT0007",
+      "source_id": "S1",
+      "paragraph_id": "p1-b5",
+      "page": 1,
+      "quote": "circKcnt2−/−Rag1−/−mice develop severe innate colitis following dextran sodium sulfate (DSS) treatments"
+    },
+    {
+      "owner": "ENT0008",
+      "source_id": "S1",
+      "paragraph_id": "p5-b0",
+      "page": 5,
+      "quote": "suggesting Kcnt2 has no inﬂuence on innate colitis induction."
+    },
+    {
+      "owner": "ENT0009",
+      "source_id": "S2",
+      "paragraph_id": "p10-b12",
+      "page": 10,
+      "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention"
+    },
+    {
+      "owner": "ENT0010",
+      "source_id": "S2",
+      "paragraph_id": "p10-b12",
+      "page": 10,
+      "quote": "replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+    },
+    {
+      "owner": "ENT0011",
+      "source_id": "S2",
+      "paragraph_id": "p8-b19",
+      "page": 8,
+      "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+    },
+    {
+      "owner": "ENT0012",
+      "source_id": "S2",
+      "paragraph_id": "p8-b20",
+      "page": 8,
+      "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+    },
+    {
+      "owner": "ENT0013",
+      "source_id": "S2",
+      "paragraph_id": "p8-b19",
+      "page": 8,
+      "quote": "establishing a new state-of-the-art BLEU score of 28.4."
+    },
+    {
+      "owner": "ENT0014",
+      "source_id": "S2",
+      "paragraph_id": "p10-b11",
+      "page": 10,
+      "quote": "the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+    },
+    {
+      "owner": "ENT0015",
+      "source_id": "S2",
+      "paragraph_id": "p9-b16",
+      "page": 9,
+      "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+    },
+    {
+      "owner": "ENT0016",
+      "source_id": "S2",
+      "paragraph_id": "p9-b15",
+      "page": 9,
+      "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+    },
+    {
+      "owner": "REL0001",
+      "source_id": "S1",
+      "paragraph_id": "p7-b2",
+      "page": 7,
+      "quote": "Collectively, circKcnt2 directly interacts with Mbd3."
+    },
+    {
+      "owner": "REL0002",
+      "source_id": "S1",
+      "paragraph_id": "p7-b1",
+      "page": 7,
+      "quote": "Mbd3 is a major component of the NuRD complex32."
+    },
+    {
+      "owner": "REL0003",
+      "source_id": "S1",
+      "paragraph_id": "p1-b5",
+      "page": 1,
+      "quote": "Mechanistically, circKcnt2, as a nuclear circRNA, recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression; this in turn suppresses Il17 expression and thereby ILC3 inactivation to promote innate colitis resolution."
+    },
+    {
+      "owner": "REL0004",
+      "source_id": "S1",
+      "paragraph_id": "p8-b54",
+      "page": 8,
+      "quote": "In addition, Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+    },
+    {
+      "owner": "REL0005",
+      "source_id": "S1",
+      "paragraph_id": "p8-b54",
+      "page": 8,
+      "quote": "Altogether, Batf initiates Il17a expression to induce ILC3 activation leading to colitis induction."
+    },
+    {
+      "owner": "REL0006",
+      "source_id": "S1",
+      "paragraph_id": "p1-b3",
+      "page": 1,
+      "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+    },
+    {
+      "owner": "REL0007",
+      "source_id": "S1",
+      "paragraph_id": "p5-b0",
+      "page": 5,
+      "quote": "suggesting Kcnt2 has no inﬂuence on innate colitis induction."
+    },
+    {
+      "owner": "REL0008",
+      "source_id": "S2",
+      "paragraph_id": "p10-b12",
+      "page": 10,
+      "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+    },
+    {
+      "owner": "REL0009",
+      "source_id": "S2",
+      "paragraph_id": "p8-b19",
+      "page": 8,
+      "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+    },
+    {
+      "owner": "REL0010",
+      "source_id": "S2",
+      "paragraph_id": "p10-b11",
+      "page": 10,
+      "quote": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+    },
+    {
+      "owner": "REL0011",
+      "source_id": "S2",
+      "paragraph_id": "p9-b16",
+      "page": 9,
+      "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+    },
+    {
+      "owner": "REL0012",
+      "source_id": "S2",
+      "paragraph_id": "p8-b19",
+      "page": 8,
+      "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+    },
+    {
+      "owner": "REL0013",
+      "source_id": "S2",
+      "paragraph_id": "p8-b20",
+      "page": 8,
+      "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+    },
+    {
+      "owner": "REL0014",
+      "source_id": "S2",
+      "paragraph_id": "p9-b15",
+      "page": 9,
+      "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+    }
+  ],
+  "uncertainty": [
+    {
+      "code": "unreadable_page",
+      "page": 1,
+      "detail": "Page 1 has no extractable text layer"
+    }
+  ],
+  "not_reported": [
+    "authors",
+    "doi",
+    "title",
+    "year"
+  ],
+  "qa_summary": {
+    "nodes_total": 16,
+    "edges_total": 14,
+    "queries_total": 3,
+    "evidence_total": 30,
+    "evidence_verified": 30,
+    "evidence_pass_rate": 1.0,
+    "relation_vocab_rate": 1.0
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "corpus_parsed",
+        "status": "pass"
+      },
+      {
+        "name": "per_paper_provenance_isolated",
+        "status": "pass"
+      },
+      {
+        "name": "no_fabricated_pdf_pages",
+        "status": "pass"
+      },
+      {
+        "name": "evidence_grounding",
+        "status": "pass"
+      },
+      {
+        "name": "anti_generic_overmerge",
+        "status": "pass"
+      },
+      {
+        "name": "minimum_3_queries_executed",
+        "status": "pass"
+      },
+      {
+        "name": "zero_placeholders",
+        "status": "pass"
+      },
+      {
+        "name": "kg_exports_generated",
+        "status": "pass"
+      },
+      {
+        "name": "qa_report_attached",
+        "status": "pass"
+      }
+    ]
+  },
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "node_id": "ENT0001",
+        "canonical_name": "circKcnt2",
+        "aliases": [
+          "mmu_circRNA_012594",
+          "mmu_circ_0000084"
+        ],
+        "type": "gene_or_protein",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p1-b5",
+            "page": 1,
+            "quote": "Here we identify a new circular RNA (circRNA) circKcnt2 that is induced in ILC3s during intestinal inﬂammation."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0002",
+        "canonical_name": "NuRD complex",
+        "aliases": [
+          "nucleosome remodeling deacetylase (NuRD) complex"
+        ],
+        "type": "gene_or_protein",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p1-b5",
+            "page": 1,
+            "quote": "recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression"
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0003",
+        "canonical_name": "Mbd3",
+        "aliases": [],
+        "type": "gene_or_protein",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p7-b1",
+            "page": 7,
+            "quote": "Mbd3 is a major component of the NuRD complex32."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0004",
+        "canonical_name": "Batf",
+        "aliases": [
+          "Batf promoter"
+        ],
+        "type": "gene_or_protein",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p1-b5",
+            "page": 1,
+            "quote": "recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression"
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0005",
+        "canonical_name": "Il17a",
+        "aliases": [
+          "Il17",
+          "IL-17"
+        ],
+        "type": "gene_or_protein",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p8-b54",
+            "page": 8,
+            "quote": "Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0006",
+        "canonical_name": "ILC3 activation",
+        "aliases": [
+          "gut ILC3 activation"
+        ],
+        "type": "disease_or_condition",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p1-b3",
+            "page": 1,
+            "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0007",
+        "canonical_name": "innate colitis",
+        "aliases": [
+          "colitis"
+        ],
+        "type": "disease_or_condition",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p1-b5",
+            "page": 1,
+            "quote": "circKcnt2−/−Rag1−/−mice develop severe innate colitis following dextran sodium sulfate (DSS) treatments"
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0008",
+        "canonical_name": "Kcnt2",
+        "aliases": [],
+        "type": "gene_or_protein",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p5-b0",
+            "page": 5,
+            "quote": "suggesting Kcnt2 has no inﬂuence on innate colitis induction."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0009",
+        "canonical_name": "Transformer",
+        "aliases": [
+          "Transformer (big)",
+          "Transformer (base model)"
+        ],
+        "type": "method",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p10-b12",
+            "page": 10,
+            "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention"
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0010",
+        "canonical_name": "multi-headed self-attention",
+        "aliases": [
+          "multi-head attention",
+          "self-attention"
+        ],
+        "type": "method",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p10-b12",
+            "page": 10,
+            "quote": "replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0011",
+        "canonical_name": "WMT 2014 English-to-German translation",
+        "aliases": [
+          "English-to-German translation"
+        ],
+        "type": "task",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p8-b19",
+            "page": 8,
+            "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0012",
+        "canonical_name": "WMT 2014 English-to-French translation",
+        "aliases": [
+          "English-to-French translation"
+        ],
+        "type": "task",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p8-b20",
+            "page": 8,
+            "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0013",
+        "canonical_name": "BLEU",
+        "aliases": [
+          "BLEU score"
+        ],
+        "type": "metric",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p8-b19",
+            "page": 8,
+            "quote": "establishing a new state-of-the-art BLEU score of 28.4."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0014",
+        "canonical_name": "BerkeleyParser",
+        "aliases": [],
+        "type": "method",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p10-b11",
+            "page": 10,
+            "quote": "the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0015",
+        "canonical_name": "Penn Treebank WSJ",
+        "aliases": [
+          "WSJ training set",
+          "Wall Street Journal (WSJ)"
+        ],
+        "type": "dataset",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p9-b16",
+            "page": 9,
+            "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+          }
+        ]
+      },
+      {
+        "node_id": "ENT0016",
+        "canonical_name": "English constituency parsing",
+        "aliases": [],
+        "type": "task",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p9-b15",
+            "page": 9,
+            "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "REL0001",
+        "source_node": "ENT0001",
+        "target_node": "ENT0003",
+        "relation": "binds",
+        "conditions": "gut lamina propria lymphocyte (LPL) lysates / ILC3s; validated by RNA pulldown and EMSA",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p7-b2",
+            "page": 7,
+            "quote": "Collectively, circKcnt2 directly interacts with Mbd3."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0002",
+        "source_node": "ENT0003",
+        "target_node": "ENT0002",
+        "relation": "part_of",
+        "conditions": "not stated in source",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p7-b1",
+            "page": 7,
+            "quote": "Mbd3 is a major component of the NuRD complex32."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0003",
+        "source_node": "ENT0001",
+        "target_node": "ENT0004",
+        "relation": "decreases",
+        "conditions": "in ILC3s via recruiting NuRD complex onto Batf promoter",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p1-b5",
+            "page": 1,
+            "quote": "Mechanistically, circKcnt2, as a nuclear circRNA, recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression; this in turn suppresses Il17 expression and thereby ILC3 inactivation to promote innate colitis resolution."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0004",
+        "source_node": "ENT0004",
+        "target_node": "ENT0005",
+        "relation": "increases",
+        "conditions": "WT ILC3s via luciferase reporter assay",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p8-b54",
+            "page": 8,
+            "quote": "In addition, Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0005",
+        "source_node": "ENT0004",
+        "target_node": "ENT0006",
+        "relation": "causes",
+        "conditions": "Batf-/-Rag1-/- mice vs WT Rag1-/- mice",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p8-b54",
+            "page": 8,
+            "quote": "Altogether, Batf initiates Il17a expression to induce ILC3 activation leading to colitis induction."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0006",
+        "source_node": "ENT0001",
+        "target_node": "ENT0006",
+        "relation": "decreases",
+        "conditions": "intestinal inflammation / innate colitis resolution",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p1-b3",
+            "page": 1,
+            "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0007",
+        "source_node": "ENT0008",
+        "target_node": "ENT0007",
+        "relation": "fails_to_affect",
+        "conditions": "Kcnt2-/-Rag1-/- mice vs Kcnt2+/+Rag1-/- mice",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "p5-b0",
+            "page": 5,
+            "quote": "suggesting Kcnt2 has no inﬂuence on innate colitis induction."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0008",
+        "source_node": "ENT0009",
+        "target_node": "ENT0010",
+        "relation": "uses",
+        "conditions": "encoder-decoder sequence transduction architecture",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p10-b12",
+            "page": 10,
+            "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0009",
+        "source_node": "ENT0009",
+        "target_node": "ENT0013",
+        "relation": "measures",
+        "conditions": "WMT 2014 English-to-German newstest2014 (Transformer big: 28.4 BLEU)",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p8-b19",
+            "page": 8,
+            "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0010",
+        "source_node": "ENT0009",
+        "target_node": "ENT0014",
+        "relation": "outperforms",
+        "conditions": "English constituency parsing trained only on WSJ training set of 40K sentences",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p10-b11",
+            "page": 10,
+            "quote": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0011",
+        "source_node": "ENT0009",
+        "target_node": "ENT0015",
+        "relation": "uses",
+        "conditions": "4-layer transformer with dmodel = 1024 on ~40K training sentences",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p9-b16",
+            "page": 9,
+            "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0012",
+        "source_node": "ENT0009",
+        "target_node": "ENT0011",
+        "relation": "related_to",
+        "conditions": "Transformer (big) trained 3.5 days on 8 P100 GPUs achieving 28.4 BLEU",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p8-b19",
+            "page": 8,
+            "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0013",
+        "source_node": "ENT0009",
+        "target_node": "ENT0012",
+        "relation": "related_to",
+        "conditions": "Transformer (big) achieving 41.0 BLEU at <1/4 training cost with Pdrop = 0.1",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p8-b20",
+            "page": 8,
+            "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+          }
+        ]
+      },
+      {
+        "edge_id": "REL0014",
+        "source_node": "ENT0009",
+        "target_node": "ENT0016",
+        "relation": "related_to",
+        "conditions": "generalization experiments on WSJ (40K) and semi-supervised (17M)",
+        "evidence_strength": "direct",
+        "evidence": [
+          {
+            "source_id": "S2",
+            "paragraph_id": "p9-b15",
+            "page": 9,
+            "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+          }
+        ]
+      }
+    ]
+  },
+  "query_results": [
+    {
+      "query_id": "Q1",
+      "question": "How does circKcnt2 regulate Batf, Il17a, and ILC3 activation in S1?",
+      "status": "answered",
+      "matched_node_ids": [
+        "ENT0001",
+        "ENT0002",
+        "ENT0003",
+        "ENT0004",
+        "ENT0005",
+        "ENT0006"
+      ],
+      "matched_edge_ids": [
+        "REL0001",
+        "REL0003",
+        "REL0006",
+        "REL0002",
+        "REL0004",
+        "REL0005"
+      ],
+      "answer_summary": "Found 6 node(s) and 6 edge(s) across sources.",
+      "evidence": [
+        {
+          "edge_id": "REL0001",
+          "source_id": "S1",
+          "paragraph_id": "p7-b2",
+          "page": 7,
+          "quote": "Collectively, circKcnt2 directly interacts with Mbd3."
+        },
+        {
+          "edge_id": "REL0002",
+          "source_id": "S1",
+          "paragraph_id": "p7-b1",
+          "page": 7,
+          "quote": "Mbd3 is a major component of the NuRD complex32."
+        },
+        {
+          "edge_id": "REL0003",
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "Mechanistically, circKcnt2, as a nuclear circRNA, recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression; this in turn suppresses Il17 expression and thereby ILC3 inactivation to promote innate colitis resolution."
+        },
+        {
+          "edge_id": "REL0004",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "In addition, Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+        },
+        {
+          "edge_id": "REL0005",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "Altogether, Batf initiates Il17a expression to induce ILC3 activation leading to colitis induction."
+        },
+        {
+          "edge_id": "REL0006",
+          "source_id": "S1",
+          "paragraph_id": "p1-b3",
+          "page": 1,
+          "quote": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution"
+        }
+      ]
+    },
+    {
+      "query_id": "Q2",
+      "question": "What attention mechanism, datasets, tasks, and baselines are linked to Transformer in S2?",
+      "status": "answered",
+      "matched_node_ids": [
+        "ENT0009",
+        "ENT0010",
+        "ENT0011",
+        "ENT0012",
+        "ENT0013",
+        "ENT0014",
+        "ENT0015",
+        "ENT0016"
+      ],
+      "matched_edge_ids": [
+        "REL0008",
+        "REL0009",
+        "REL0010",
+        "REL0011",
+        "REL0012",
+        "REL0013",
+        "REL0014"
+      ],
+      "answer_summary": "Found 8 node(s) and 7 edge(s) across sources.",
+      "evidence": [
+        {
+          "edge_id": "REL0008",
+          "source_id": "S2",
+          "paragraph_id": "p10-b12",
+          "page": 10,
+          "quote": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+        },
+        {
+          "edge_id": "REL0009",
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+        },
+        {
+          "edge_id": "REL0010",
+          "source_id": "S2",
+          "paragraph_id": "p10-b11",
+          "page": 10,
+          "quote": "In contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+        },
+        {
+          "edge_id": "REL0011",
+          "source_id": "S2",
+          "paragraph_id": "p9-b16",
+          "page": 9,
+          "quote": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [25], about 40K training sentences."
+        },
+        {
+          "edge_id": "REL0012",
+          "source_id": "S2",
+          "paragraph_id": "p8-b19",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+        },
+        {
+          "edge_id": "REL0013",
+          "source_id": "S2",
+          "paragraph_id": "p8-b20",
+          "page": 8,
+          "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model."
+        },
+        {
+          "edge_id": "REL0014",
+          "source_id": "S2",
+          "paragraph_id": "p9-b15",
+          "page": 9,
+          "quote": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+        }
+      ]
+    },
+    {
+      "query_id": "Q3",
+      "question": "What upstream regulators and downstream targets connect to Batf?",
+      "status": "answered",
+      "matched_node_ids": [
+        "ENT0001",
+        "ENT0004",
+        "ENT0005",
+        "ENT0006"
+      ],
+      "matched_edge_ids": [
+        "REL0003",
+        "REL0004",
+        "REL0005"
+      ],
+      "answer_summary": "Found 4 node(s) and 3 edge(s) across sources.",
+      "evidence": [
+        {
+          "edge_id": "REL0003",
+          "source_id": "S1",
+          "paragraph_id": "p1-b5",
+          "page": 1,
+          "quote": "Mechanistically, circKcnt2, as a nuclear circRNA, recruits the nucleosome remodeling deacetylase (NuRD) complex onto Batf promoter to inhibit Batf expression; this in turn suppresses Il17 expression and thereby ILC3 inactivation to promote innate colitis resolution."
+        },
+        {
+          "edge_id": "REL0004",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "In addition, Batf promoted Il17a transcription in WT ILC3s via luciferase reporter assay (Fig. 6g)."
+        },
+        {
+          "edge_id": "REL0005",
+          "source_id": "S1",
+          "paragraph_id": "p8-b54",
+          "page": 8,
+          "quote": "Altogether, Batf initiates Il17a expression to induce ILC3 activation leading to colitis induction."
+        }
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "source_id": "S1",
+      "provenance": {
+        "title": "An inducible circular RNA circKcnt2 inhibits ILC3 activation to facilitate colitis resolution",
+        "authors": [
+          "Benyu Liu",
+          "Buqing Ye",
+          "Xiaoxiao Zhu",
+          "Liuliu Yang",
+          "Huimu Li",
+          "Nian Liu",
+          "Pingping Zhu",
+          "Tiankun Lu",
+          "Luyun He",
+          "Yong Tian",
+          "Zusen Fan"
+        ],
+        "year": 2020,
+        "doi": "10.1038/s41467-020-17944-5",
+        "source_file": "paper.pdf",
+        "source_sha256_16": "ce4bab9f89201b9c",
+        "not_reported_fields": [],
+        "source_id": "S1"
+      },
+      "has_pdf_pages": true,
+      "pages": 14,
+      "blocks_count": 958
+    },
+    {
+      "source_id": "S2",
+      "provenance": {
+        "title": null,
+        "authors": null,
+        "year": null,
+        "doi": null,
+        "source_file": "attn.pdf",
+        "source_sha256_16": "7e7171bc8bf668b0",
+        "not_reported_fields": [
+          "title",
+          "authors",
+          "year",
+          "doi"
+        ],
+        "source_id": "S2"
+      },
+      "has_pdf_pages": true,
+      "pages": 15,
+      "blocks_count": 511
+    }
+  ],
+  "notes": "All KG verification gates passed.",
+  "_example_notice": "Illustrative output on public paper.pdf + attn.pdf, not an official challenge case."
+}
