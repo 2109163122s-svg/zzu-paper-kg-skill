@@ -74,9 +74,9 @@ def write_graphml(kg: dict, path: str):
         srcs = xml_esc(",".join(sorted({str(ev.get("source_id") or "") for ev in n.get("evidence") or [] if ev.get("source_id")})))
         lines.append(f'    <node id="{nid}"><data key="label">{lbl}</data><data key="type">{tp}</data><data key="sources">{srcs}</data></node>')
     for e in kg.get("edges", []):
-        eid = xml_esc(str(e["edge_id"]))
-        sn = xml_esc(str(e["source_node"]))
-        tn = xml_esc(str(e["target_node"]))
+        eid = xml_esc(str(e.get("edge_id") or e.get("id") or ""))
+        sn = xml_esc(str(e.get("source_node") or e.get("source") or ""))
+        tn = xml_esc(str(e.get("target_node") or e.get("target") or ""))
         rel = xml_esc(str(e.get("relation") or ""))
         evs = xml_esc("; ".join(f"{ev.get('source_id')}:{ev.get('paragraph_id')}" for ev in e.get("evidence") or []))
         lines.append(f'    <edge id="{eid}" source="{sn}" target="{tn}"><data key="relation">{rel}</data><data key="evidence">{evs}</data></edge>')
@@ -95,12 +95,15 @@ def write_jsonld(kg: dict, path: str):
             "evidence": n.get("evidence") or [],
         })
     for e in kg.get("edges", []):
+        eid = e.get("edge_id") or e.get("id")
+        sn = e.get("source_node") or e.get("source")
+        tn = e.get("target_node") or e.get("target")
         graph.append({
-            "@id": f"urn:paper-kg:edge:{e['edge_id']}",
+            "@id": f"urn:paper-kg:edge:{eid}",
             "@type": "urn:paper-kg:Relation",
-            "subject": f"urn:paper-kg:node:{e['source_node']}",
+            "subject": f"urn:paper-kg:node:{sn}",
             "predicate": e.get("relation"),
-            "object": f"urn:paper-kg:node:{e['target_node']}",
+            "object": f"urn:paper-kg:node:{tn}",
             "conditions": e.get("conditions"),
             "evidence": e.get("evidence") or [],
         })
@@ -181,8 +184,9 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
         for ev in n.get("evidence") or []:
             ev_list.append({"owner": n["node_id"], **ev})
     for e in kg.get("edges", []):
+        eid = e.get("edge_id") or e.get("id")
         for ev in e.get("evidence") or []:
-            ev_list.append({"owner": e["edge_id"], **ev})
+            ev_list.append({"owner": eid, **ev})
 
     checks = [
         {"name": "corpus_parsed", "status": "pass" if corpus.get("sources") else ("skipped" if blocked_status else "fail")},
@@ -194,6 +198,7 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
         {"name": "zero_placeholders", "status": "pass" if not any(er.get("code") == "placeholder_found" for er in (qa or {}).get("errors", [])) else "fail"},
         {"name": "kg_exports_generated", "status": "pass"},
         {"name": "qa_report_attached", "status": "pass" if qa is not None else ("skipped" if blocked_status else "fail")},
+        {"name": "incremental_update_logged", "status": "pass" if kg.get("incremental_update_log") else "n/a"},
     ]
 
     not_rep = sorted({f for s in corpus.get("sources", []) for f in (s.get("provenance") or {}).get("not_reported_fields", [])})
@@ -211,6 +216,7 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
         "queries": kg.get("queries") or [],
         "merge_log": kg.get("merge_log") or [],
         "non_merge_decisions": kg.get("non_merge_decisions") or [],
+        "incremental_update_log": kg.get("incremental_update_log") or [],
         "conflicts": kg.get("conflicts") or [],
         "evidence": ev_list,
         "uncertainty": uncert,
@@ -247,7 +253,7 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
             res[k] = coerce_by_type("", t)
 
     json.dump(res, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    json.dump({"sources": res["sources"], "nodes": res["nodes"], "edges": res["edges"], "merge_log": res["merge_log"], "non_merge_decisions": res["non_merge_decisions"], "conflicts": res["conflicts"], "queries": res["queries"]}, open(os.path.join(out_dir, "kg.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    json.dump({"sources": res["sources"], "nodes": res["nodes"], "edges": res["edges"], "merge_log": res["merge_log"], "non_merge_decisions": res["non_merge_decisions"], "incremental_update_log": res["incremental_update_log"], "conflicts": res["conflicts"], "queries": res["queries"]}, open(os.path.join(out_dir, "kg.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     write_jsonld(res, os.path.join(out_dir, "kg.jsonld"))
     write_graphml(res, os.path.join(out_dir, "kg.graphml"))
     write_report_md(res, os.path.join(out_dir, "kg_report.md"))

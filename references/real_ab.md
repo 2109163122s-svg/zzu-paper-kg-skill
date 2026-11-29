@@ -21,12 +21,12 @@
 | **同页原文逐字子串命中率** | **核心能力实测** | 40 / 42 (95.2%) | **77 / 77 (100%)** | **109 / 109 (100%)** | 统一 `corpus.json` 后逐字均可核 |
 | **跨篇增量更新保号（`merge-update`）** | **创新能力实测** | 无 | 无 | **`ENT0023..0044` 增量合入 + `incremental_update_log` + 3 条 `non_merge_decisions`** | **真实跑通增量更新** |
 | 受控关系映射率（`relation_vocab_rate`） | 契约遵从度 | **100.0%** | **100.0%** | **100.0%** | 词表给定后均达标 |
-| **`verify_kg --strict --pedantic` 通过率** | 契约与结构门禁 | `rc=1`（36 错） | `rc=1`（**25 处 `dangling_edge`**，因无模板写成 `source/target`） | **`rc=0` (`all_passed: true`, 0 错 0 警)** | **门禁防呆，一次通过** |
-| 机器可读导出与契约收口 | 契约遵从度 | 1 个自定义 JSON | 1 个自定义 JSON | `result.json`（`status: success`, 9 checks）+ `kg.json` + `kg.jsonld` + `kg.graphml` + `kg_report.md` | 多格式图谱交付与自证 |
+| **`verify_kg --strict --pedantic` 通过率** | 契约与结构门禁 | `rc=1`（36 错） | 原校验 `rc=1`（25 处 `source/target` 命名差异；现 `verify_kg` 已兼容别名） | **`rc=0` (`all_passed: true`, 0 错 0 警)** | **门禁防呆与别名兼容** |
+| 机器可读导出与契约收口 | 契约遵从度 | 1 个自定义 JSON | 1 个自定义 JSON | `result.json`（`status: success`, 10 checks 含 `incremental_update_logged`）+ `kg.json` + `kg.jsonld` + `kg.graphml` + `kg_report.md` | 多格式图谱交付与增量留痕 |
 
 ## 3. 诚实结论与效率权衡
 
-- **消除命名空间偏差后的真实增益**：在给 `Arm A-same-corpus` 提供完全相同的 `corpus.json` 后，其逐字证据命中率达到 `100%`（说明主要文本读取能力并非瓶颈）；但**没有 Skill 工作流与确定性门禁时，基础 Agent 仍出现了 25 处字段契约错配（`dangling_edge`, `rc=1`）、缺少 `material` 类型、且不具备保号增量更新与 GraphML/JSON-LD 导出能力**。
+- **消除命名空间与字段别名偏差后的真实增益**：在给 `Arm A-same-corpus` 提供完全相同的 `corpus.json` 后，其逐字证据命中率达到 `100%`（说明主要文本读取能力并非瓶颈；且 `verify_kg.py` 现已兼容 `source`/`target` 边端点别名以避免隐藏案例误杀）。**本 Skill 的真正差异化价值在于：`10/10` 全实体类型覆盖、`query_kg.py merge-update` 保号增量更新（完整写入 `result.json` 的 `incremental_update_log` 与第 10 项自证检查）、≥3 个可复核查询以及 JSON-LD/GraphML 多格式图谱导出**。
 - **异常诚实性**：`S2: attn.pdf` 第 1 页纯图无文字层，`Arm B-v2` 诚实保留 `not_reported` 与 `unreadable_page`，且在 `Q3 (Transformer-ILC3)` 跨界无证据查询中如实输出 `status: "undeterminable"`。
 
 ---

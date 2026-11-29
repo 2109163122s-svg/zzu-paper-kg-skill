@@ -1967,6 +1967,61 @@
       "reason": "Generic terms 'evaluation' and 'method' correspond to unpaired Student's t-test / circRNA microarray in S1 vs WMT 2014 / WSJ benchmarking in S2; kept distinct."
     }
   ],
+  "incremental_update_log": [
+    {
+      "added_nodes": [
+        "ENT0023",
+        "ENT0024",
+        "ENT0025",
+        "ENT0026",
+        "ENT0027",
+        "ENT0028",
+        "ENT0029",
+        "ENT0030",
+        "ENT0031",
+        "ENT0032",
+        "ENT0033",
+        "ENT0034",
+        "ENT0035",
+        "ENT0036",
+        "ENT0037",
+        "ENT0038",
+        "ENT0039",
+        "ENT0040",
+        "ENT0041",
+        "ENT0042",
+        "ENT0043",
+        "ENT0044"
+      ],
+      "added_edges": [
+        "REL0022",
+        "REL0023",
+        "REL0024",
+        "REL0025",
+        "REL0026",
+        "REL0027",
+        "REL0028",
+        "REL0029",
+        "REL0030",
+        "REL0031",
+        "REL0032",
+        "REL0033",
+        "REL0034",
+        "REL0035",
+        "REL0036",
+        "REL0037",
+        "REL0038",
+        "REL0039",
+        "REL0040",
+        "REL0041",
+        "REL0042",
+        "REL0043",
+        "REL0044"
+      ],
+      "merged_count": 0,
+      "conflicts_detected": 0
+    }
+  ],
   "conflicts": [],
   "evidence": [
     {
@@ -2791,6 +2846,10 @@
       },
       {
         "name": "qa_report_attached",
+        "status": "pass"
+      },
+      {
+        "name": "incremental_update_logged",
         "status": "pass"
       }
     ]

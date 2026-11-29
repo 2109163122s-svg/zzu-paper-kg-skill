@@ -163,7 +163,8 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
             errors.append({"code": "missing_edge_id", "detail": "Edge missing edge_id"})
             continue
         edge_ids.add(eid)
-        s_id, t_id = e.get("source_node"), e.get("target_node")
+        s_id = e.get("source_node") or e.get("source")
+        t_id = e.get("target_node") or e.get("target")
         if s_id not in node_map or t_id not in node_map:
             errors.append({"code": "dangling_edge", "id": eid, "source_node": s_id, "target_node": t_id,
                            "detail": f"Edge {eid} references missing node(s)"})

@@ -280,7 +280,29 @@ def main():
             if "fitz" not in str(exc):
                 raise
 
-    print("ALL 25 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
+        # 26. Edge source/target alias compatibility + incremental_update_log pass-through in finalize
+        alias_kg = json.loads(json.dumps(kg_ok))
+        alias_kg["edges"][0] = {
+            "id": "REL0001",
+            "source": "ENT0001",
+            "target": "ENT0002",
+            "relation": "outperforms",
+            "conditions": "DatasetX, 5-fold CV",
+            "evidence": alias_kg["edges"][0]["evidence"],
+        }
+        alias_kg["incremental_update_log"] = [{"added_nodes": ["ENT0003", "ENT0004"], "added_edges": ["REL0002"], "merged_count": 0, "conflicts_detected": 0}]
+        alias_kg_p = os.path.join(td, "alias_kg.json")
+        json.dump(alias_kg, open(alias_kg_p, "w", encoding="utf-8"))
+        alias_qa_p = os.path.join(td, "alias_qa.json")
+        run([sys.executable, os.path.join(SCRIPTS, "verify_kg.py"), corp_p, alias_kg_p, "--out", alias_qa_p, "--strict", "--pedantic"])
+        assert json.load(open(alias_qa_p, encoding="utf-8"))["all_passed"] is True
+        alias_res_p = os.path.join(td, "alias_out", "result.json")
+        run([sys.executable, os.path.join(SCRIPTS, "make_result.py"), "finalize", "--case", case_p, "--corpus", corp_p, "--kg", alias_kg_p, "--qa", alias_qa_p, "--out", alias_res_p])
+        alias_res = json.load(open(alias_res_p, encoding="utf-8"))
+        assert len(alias_res.get("incremental_update_log", [])) == 1
+        assert any(c["name"] == "incremental_update_logged" and c["status"] == "pass" for c in alias_res["verification"]["checks"])
+
+    print("ALL 26 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
     return 0
 
 

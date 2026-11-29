@@ -1,5 +1,16 @@
 {
   "schema": "weekly-skill.paper_kg_schema/1",
+  "node_fields": {
+    "required": ["node_id", "canonical_name", "type", "evidence"],
+    "optional": ["aliases"],
+    "id_aliases": ["node_id", "id"]
+  },
+  "edge_fields": {
+    "required": ["edge_id", "source_node", "target_node", "relation", "evidence"],
+    "optional": ["conditions", "evidence_strength"],
+    "id_aliases": ["edge_id", "id"],
+    "endpoint_aliases": {"source_node": ["source_node", "source"], "target_node": ["target_node", "target"]}
+  },
   "entity_types": [
     "researcher",
     "material",
