@@ -29,5 +29,6 @@
 23–24. PDF 物理页码解析、加密 PDF 阻断（`rc=2`）及 `refused` 单行 `finalize` 校验通过；
 25. PDF 标题与多作者（含上标数字剥离）防错抽回归测试：拦截 `https://doi.org/... OPEN` 假标题，完整提取真标题与作者列表。
 
-## 3. 真实同模型公平 A/B 对照摘要
-详见 [real_ab.md](real_ab.md)：在同模型 `flash` 与相同 `kg_schema.json` 条件下，加载本 Skill 的 `Arm B` 将同页逐字子串命中率从 `95.2%` 提升至 **`100.0%`**、`merge_log` 从 `0` 条提升至 **`2` 条**，并一次性通过 `verify_kg --strict --pedantic`（`0` 错误）与全套 9 项自证检查，全部记录可在 `references/transcripts/*.json` 复核。
+## 3. 真实同模型公平 A/B 对照与可复算对抗测试摘要
+- **可复算对抗夹具**（`python3 scripts/benchmark_compare.py --ab-eval`，基于 `examples/ab_eval_cases.json`）：一键复核 `base_agent_output`（`rc=1`, 检出 `fabricated_pdf_page`、`cross_source_provenance_leak`、`generic_term_overmerge`、`dangling_edge`、`insufficient_queries` 等硬错误）与 `skill_output`（`rc=0`, `0` 错 `0` 警）。
+- **真实双篇公平对照**：详见 [real_ab.md](real_ab.md) —— 即使在给定相同 `corpus.json` 与 `kg_schema.json` 的严格控制组 `Arm A-same-corpus` 下，无 Skill 基线仍因字段错配触发 25 处 `dangling_edge`（`rc=1`）且缺增量更新与多格式导出；加载本 Skill 的 `Arm B-v2` 覆盖 **10/10 实体类型**（44 节点 / 44 边 / 109 条逐字证据）、跑通 `merge-update` 增量更新与 3 个查询（含 `undeterminable`），`verify_kg --strict --pedantic` 一次全绿（`rc=0`）。

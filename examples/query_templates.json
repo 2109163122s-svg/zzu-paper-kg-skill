@@ -1,0 +1,31 @@
+{
+  "schema": "weekly-skill.paper_kg_query_templates/1",
+  "note": "Reusable query templates for literature knowledge graphs (5 canonical patterns).",
+  "templates": [
+    {
+      "template_id": "QT01_entity_subgraph",
+      "purpose": "Single-entity 1-hop evidence-backed subgraph",
+      "cli": "python3 scripts/query_kg.py query <kg.json> --entity \"<ENTITY_NAME>\" --hops 1 --query-id Q1 --question \"What relations and evidence involve <ENTITY_NAME>?\""
+    },
+    {
+      "template_id": "QT02_relation_filter",
+      "purpose": "Filter comparative or causal edges across papers",
+      "cli": "python3 scripts/query_kg.py query <kg.json> --entity \"<METHOD>\" --relation outperforms --hops 1 --query-id Q2 --question \"Which baselines does <METHOD> outperform and under what dataset/conditions?\""
+    },
+    {
+      "template_id": "QT03_two_hop_mechanism",
+      "purpose": "2-hop causal/mechanistic chain discovery",
+      "cli": "python3 scripts/query_kg.py query <kg.json> --entity \"<GENE_OR_METHOD>\" --hops 2 --query-id Q3 --question \"What downstream targets or findings are linked within 2 hops of <GENE_OR_METHOD>?\""
+    },
+    {
+      "template_id": "QT04_contradiction_audit",
+      "purpose": "Retrieve conflicting relations across sources",
+      "cli": "python3 scripts/query_kg.py query <kg.json> --relation contradicts --hops 1 --query-id Q4 --question \"Which claims have explicit conflicting evidence across papers?\""
+    },
+    {
+      "template_id": "QT05_ungrounded_honesty",
+      "purpose": "Verify honest undeterminable response for unstated entity/relation",
+      "cli": "python3 scripts/query_kg.py query <kg.json> --entity \"<UNSTATED_CONCEPT>\" --hops 1 --query-id Q5 --question \"Does the corpus report evidence for <UNSTATED_CONCEPT>?\""
+    }
+  ]
+}

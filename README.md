@@ -9,6 +9,7 @@
 - `scripts/query_kg.py`：确定性子图查询与保号增量更新引擎（`query` / `merge-update`）
 - `scripts/make_result.py`：全契约 `result.json` + `kg.json` + `kg.jsonld` + `kg.graphml` + `kg_report.md` 导出与校验
 - `scripts/selftest.py`：全量回归与对抗测试套件（25 项）
+- `scripts/benchmark_compare.py`：可复算语料解析耗时与 `--ab-eval` 对抗评测工具
 - `references/`：`kg_schema.json`、字段字典、方法论、异常处置、Benchmark 报告、真实同模型公平 A/B 对照报告及脱敏 `transcripts/`
 - `examples/`：最小调用示例与完整知识图谱示例
 

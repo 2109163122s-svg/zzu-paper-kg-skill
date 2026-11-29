@@ -24,4 +24,5 @@ bundled_resources:
     - ../scripts/verify_kg.py
     - ../scripts/query_kg.py
     - ../scripts/make_result.py
+    - ../scripts/benchmark_compare.py
     - ../scripts/selftest.py

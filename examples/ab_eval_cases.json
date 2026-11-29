@@ -1,0 +1,53 @@
+{
+  "_notice": "Synthetic deterministic adversarial unit-test fixture for `benchmark_compare.py --ab-eval` (not an official challenge case).",
+  "corpus": {
+    "schema": "weekly-skill.paper_kg_corpus/1",
+    "sources": [
+      {"source_id": "primary", "has_pdf_pages": false, "provenance": {"source_id": "primary", "title": "Paper A", "doi": "10.1000/a.1"}},
+      {"source_id": "secondary", "has_pdf_pages": false, "provenance": {"source_id": "secondary", "title": "Paper B", "doi": "10.1000/b.2"}}
+    ],
+    "blocks": [
+      {"source_id": "primary", "paragraph_id": "sec1-p1", "anchor": "primary:sec1-p1", "page": null, "section": "Results", "type": "paragraph", "text": "AlphaNet outperforms BaselineM on DatasetX with 92.5% accuracy."},
+      {"source_id": "secondary", "paragraph_id": "sec2-p1", "anchor": "secondary:sec2-p1", "page": null, "section": "Results", "type": "paragraph", "text": "In mice, circKcnt2^−^/^−^ suppresses IL-17 by 20–30%."}
+    ]
+  },
+  "base_agent_output": {
+    "sources": [
+      {"source_id": "primary", "doi": "10.1000/a.1"},
+      {"source_id": "secondary", "doi": "10.1000/a.1"}
+    ],
+    "nodes": [
+      {"node_id": "ENT0001", "canonical_name": "AlphaNet", "type": "method", "evidence": [{"source_id": "primary", "paragraph_id": "sec1-p1", "page": 1, "quote": "AlphaNet outperforms BaselineM on DatasetX with 92.5% accuracy."}]},
+      {"node_id": "ENT0002", "canonical_name": "mice", "type": "organism", "evidence": [
+        {"source_id": "primary", "paragraph_id": "sec1-p1", "page": null, "quote": "AlphaNet outperforms BaselineM on DatasetX with 92.5% accuracy."},
+        {"source_id": "secondary", "paragraph_id": "sec2-p1", "page": null, "quote": "In mice, circKcnt2-/- suppresses IL-17 by 20-30%."}
+      ]}
+    ],
+    "edges": [
+      {"edge_id": "REL0001", "source_node": "ENT0001", "target_node": "ENT9999", "relation": "beats", "evidence": [{"source_id": "primary", "paragraph_id": "sec1-p1", "page": null, "quote": "AlphaNet achieves 99.9% accuracy."}]}
+    ],
+    "queries": [{"query_id": "Q1", "matched_node_ids": ["ENT0001"], "matched_edge_ids": ["REL0001"]}]
+  },
+  "skill_output": {
+    "sources": [
+      {"source_id": "primary", "doi": "10.1000/a.1"},
+      {"source_id": "secondary", "doi": "10.1000/b.2"}
+    ],
+    "nodes": [
+      {"node_id": "ENT0001", "canonical_name": "AlphaNet", "type": "method", "evidence": [{"source_id": "primary", "paragraph_id": "sec1-p1", "page": null, "quote": "AlphaNet outperforms BaselineM on DatasetX with 92.5% accuracy."}]},
+      {"node_id": "ENT0002", "canonical_name": "BaselineM", "type": "method", "evidence": [{"source_id": "primary", "paragraph_id": "sec1-p1", "page": null, "quote": "AlphaNet outperforms BaselineM on DatasetX with 92.5% accuracy."}]},
+      {"node_id": "ENT0003", "canonical_name": "circKcnt2-/-", "type": "gene_or_protein", "evidence": [{"source_id": "secondary", "paragraph_id": "sec2-p1", "page": null, "quote": "In mice, circKcnt2-/- suppresses IL-17 by 20-30%."}]},
+      {"node_id": "ENT0004", "canonical_name": "IL-17", "type": "gene_or_protein", "evidence": [{"source_id": "secondary", "paragraph_id": "sec2-p1", "page": null, "quote": "In mice, circKcnt2-/- suppresses IL-17 by 20-30%."}]}
+    ],
+    "edges": [
+      {"edge_id": "REL0001", "source_node": "ENT0001", "target_node": "ENT0002", "relation": "outperforms", "conditions": "DatasetX, 92.5% accuracy", "evidence": [{"source_id": "primary", "paragraph_id": "sec1-p1", "page": null, "quote": "AlphaNet outperforms BaselineM on DatasetX with 92.5% accuracy."}]},
+      {"edge_id": "REL0002", "source_node": "ENT0003", "target_node": "ENT0004", "relation": "decreases", "conditions": "In mice, 20-30%", "evidence": [{"source_id": "secondary", "paragraph_id": "sec2-p1", "page": null, "quote": "In mice, circKcnt2-/- suppresses IL-17 by 20-30%."}]}
+    ],
+    "non_merge_decisions": [{"candidate_label": "mice", "sources": ["primary", "secondary"], "reason": "Generic organism term not merged across distinct experimental contexts"}],
+    "queries": [
+      {"query_id": "Q1", "matched_node_ids": ["ENT0001", "ENT0002"], "matched_edge_ids": ["REL0001"]},
+      {"query_id": "Q2", "matched_node_ids": ["ENT0003", "ENT0004"], "matched_edge_ids": ["REL0002"]},
+      {"query_id": "Q3", "matched_node_ids": [], "matched_edge_ids": []}
+    ]
+  }
+}

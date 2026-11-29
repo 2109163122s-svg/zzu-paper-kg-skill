@@ -437,6 +437,12 @@ def write_outputs(corpus: dict, out_dir: str):
         p = s["provenance"]
         auth = ", ".join(p["authors"][:3]) + (" et al." if len(p["authors"]) > 3 else "") if isinstance(p.get("authors"), list) else str(p.get("authors") or "null")
         digest.append(f"| `{s['source_id']}` | `{p.get('source_file')}` | `{s.get('has_pdf_pages')}` | {p.get('title') or 'null'} | {auth} | {p.get('year') or 'null'} | `{p.get('doi') or 'null'}` | `{p.get('not_reported_fields', [])}` |")
+    digest.append("\n## 2. Researcher & Section Anchors Hint\n")
+    for s in corpus["sources"]:
+        p = s["provenance"]
+        if isinstance(p.get("authors"), list) and p["authors"]:
+            first_b = next((b["anchor"] for b in corpus["blocks"] if b["source_id"] == s["source_id"] and p["authors"][0].split()[0] in b["text"]), f"{s['source_id']}:p1")
+            digest.append(f"- `{s['source_id']}` researchers ({len(p['authors'])}): {', '.join(p['authors'][:5])}{'...' if len(p['authors'])>5 else ''} (anchor hint: `{first_b}`)")
     open(os.path.join(out_dir, "reading_digest.md"), "w", encoding="utf-8").write("\n".join(digest) + "\n")
 
     # candidates.md
