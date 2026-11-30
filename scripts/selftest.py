@@ -219,11 +219,12 @@ def main():
         upd_info = json.loads(run([sys.executable, os.path.join(SCRIPTS, "query_kg.py"), "merge-update", "--base", kg_ok_p, "--incoming", inc_p, "--out", upd_p]))
         assert upd_info["conflicts"] == 1 and "ENT0001" not in upd_info["added_nodes"]
 
-        # 19-20. finalize exports result.json + kg.json + kg.jsonld + kg.graphml + kg_report.md, and validate passes
+        # 19-20. finalize exports result.json + kg.json + kg.jsonld + kg.graphml + kg_report.md + query_results.json, and validate passes
         run([sys.executable, os.path.join(SCRIPTS, "make_result.py"), "finalize", "--case", case_p, "--corpus", corp_p, "--kg", kg_ok_p, "--qa", qa_p, "--out", res_p])
         final_d = json.load(open(res_p, encoding="utf-8"))
         assert final_d["status"] == "success" and final_d["case_status"] == "complete"
-        for fn in ("kg.json", "kg.jsonld", "kg.graphml", "kg_report.md"):
+        assert len(final_d.get("artifacts", [])) >= 6
+        for fn in ("kg.json", "kg.jsonld", "kg.graphml", "kg_report.md", "query_results.json"):
             assert os.path.exists(os.path.join(td, "out", fn)), fn
         val = json.loads(run([sys.executable, os.path.join(SCRIPTS, "make_result.py"), "validate", "--case", case_p, "--result", res_p]))
         assert val["valid"] is True
@@ -302,7 +303,21 @@ def main():
         assert len(alias_res.get("incremental_update_log", [])) == 1
         assert any(c["name"] == "incremental_update_logged" and c["status"] == "pass" for c in alias_res["verification"]["checks"])
 
-    print("ALL 26 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
+        # 27. 3-state verification.checks emits 'warn' on weak_relation_marked_direct without blocking status=success
+        warn_kg = json.loads(json.dumps(kg_ok))
+        warn_kg["edges"][0]["relation"] = "related_to"
+        warn_kg["edges"][0]["evidence_strength"] = "direct"
+        warn_kg_p = os.path.join(td, "warn_kg.json")
+        json.dump(warn_kg, open(warn_kg_p, "w", encoding="utf-8"))
+        warn_qa_p = os.path.join(td, "warn_qa.json")
+        run([sys.executable, os.path.join(SCRIPTS, "verify_kg.py"), corp_p, warn_kg_p, "--out", warn_qa_p, "--strict"])
+        warn_res_p = os.path.join(td, "warn_out", "result.json")
+        run([sys.executable, os.path.join(SCRIPTS, "make_result.py"), "finalize", "--case", case_p, "--corpus", corp_p, "--kg", warn_kg_p, "--qa", warn_qa_p, "--out", warn_res_p])
+        warn_res = json.load(open(warn_res_p, encoding="utf-8"))
+        assert warn_res["status"] == "success"
+        assert any(c["name"] == "relation_schema_and_strength" and c["status"] == "warn" for c in warn_res["verification"]["checks"]), warn_res["verification"]["checks"]
+
+    print("ALL 27 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
     return 0
 
 

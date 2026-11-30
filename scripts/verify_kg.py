@@ -187,21 +187,43 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
         warnings.append({"code": "missing_cross_paper_alignment_log",
                          "detail": "Multi-source corpus should record merge_log[] or non_merge_decisions[]"})
 
+    # Check merged nodes have multi-source evidence when corpus has >1 source
+    if len(sources) > 1:
+        for ml in merge_log:
+            kid = ml.get("kept_node_id")
+            kn = node_map.get(kid)
+            if kn:
+                ev_srcs = {ev.get("source_id") for ev in (kn.get("evidence") or []) if ev.get("source_id")}
+                if len(ev_srcs) < 2:
+                    warnings.append({"code": "merged_node_single_source_evidence", "node_id": kid,
+                                     "detail": f"Merged node {kid} only has evidence from {sorted(ev_srcs)}; expected >=2 sources"})
+
     # Queries check (>=3 grounded queries)
     if len(queries) < 3:
         msg = {"code": "insufficient_queries", "count": len(queries),
                "detail": f"At least 3 executed queries required, got {len(queries)}"}
         (errors if strict or pedantic else warnings).append(msg)
+    multi_source_query_found = False
     for qi, q in enumerate(queries, 1):
         qid = q.get("query_id") or f"Q{qi}"
+        q_srcs = set()
         for mn in q.get("matched_node_ids") or []:
             if mn not in node_map:
                 errors.append({"code": "query_ungrounded_node", "query_id": qid, "node_id": mn,
                                "detail": f"Query {qid} references unknown node_id '{mn}'"})
+            else:
+                for ev in node_map[mn].get("evidence") or []:
+                    if ev.get("source_id"):
+                        q_srcs.add(ev["source_id"])
         for me in q.get("matched_edge_ids") or []:
             if me not in edge_ids:
                 errors.append({"code": "query_ungrounded_edge", "query_id": qid, "edge_id": me,
                                "detail": f"Query {qid} references unknown edge_id '{me}'"})
+        if len(q_srcs) > 1:
+            multi_source_query_found = True
+    if len(sources) > 1 and len(queries) >= 3 and not multi_source_query_found:
+        warnings.append({"code": "single_source_queries_only",
+                         "detail": "Multi-source corpus has >=3 queries, but none spans multiple sources"})
 
     all_passed = len(errors) == 0
     return {
