@@ -106,7 +106,14 @@ SKILL_DIR="/skills/weekly-skill"
 [ -f "$SKILL_DIR/scripts/verify_kg.py" ] || SKILL_DIR="$(cd "$(dirname "$(find /skills /app -maxdepth 4 -name 'verify_kg.py' 2>/dev/null | head -n 1)")/.." && pwd)"
 python3 "$SKILL_DIR/scripts/verify_kg.py" /app/work/corpus/corpus.json /app/work/kg_raw.json --out /app/work/qa_report.json --strict
 ```
-若 `all_passed: false`，按 `errors[]` 修正锚点、页码（`page: null`）、逐字引文、通用词误合并或补充查询后重跑至 `all_passed: true`。
+若 `all_passed: false`，按 `errors[]` 修正锚点、页码（`page: null`）、逐字引文、比较符方向、通用词误合并或补充查询后重跑至 `all_passed: true`。
+
+`verification.checks[].status` 五态取值图例：
+- `pass`：核验通过；
+- `warn`：存在疑点但不阻断（须在 `uncertainty[]` 留痕）；
+- `fail`：硬错误阻断，必须修正后重跑；
+- `skipped`：前置条件缺失（如语料未解析），非本项失败；
+- `n/a`：当前 case 不适用（如非增量更新任务无 `incremental_update_log`）。
 
 ### Step 6：装配全契约 `result.json` 与多格式图谱并终检（预算 ≤ 4 次请求）
 ```bash

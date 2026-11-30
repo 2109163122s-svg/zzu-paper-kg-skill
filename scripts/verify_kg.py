@@ -75,7 +75,9 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
     if not nodes or not edges:
         errors.append({"code": "empty_graph", "detail": "KG must contain non-empty nodes[] and edges[]"})
 
-    def check_ev_list(owner_id: str, ev_list: list, kind: str) -> int:
+    COMP_RE = re.compile(r"([<>≤≥]=?)\s*(-?\d+(?:\.\d+)?)")
+
+    def check_ev_list(owner_id: str, ev_list: list, kind: str, claim_text: str = "") -> int:
         ok = 0
         if not ev_list:
             errors.append({"code": "missing_evidence", "id": owner_id, "kind": kind, "detail": f"{kind} {owner_id} has no evidence[]"})
@@ -119,6 +121,18 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
                 errors.append({"code": "number_unsupported", "id": owner_id, "numbers": missing_n,
                                "detail": f"Quote numbers {missing_n} unsupported in {blk['anchor']}"})
                 continue
+            if claim_text:
+                c_comps = COMP_RE.findall(claim_text)
+                b_comps = COMP_RE.findall(blk["text"])
+                for cop, cval in c_comps:
+                    same_val_ops = {bop for bop, bval in b_comps if bval == cval}
+                    if same_val_ops and cop not in same_val_ops:
+                        errors.append({"code": "comparator_mismatch", "id": owner_id, "claim": f"{cop}{cval}",
+                                       "source_ops": sorted(same_val_ops),
+                                       "detail": f"Comparator mismatch for {cval} in {owner_id}: claim has '{cop}' vs source {sorted(same_val_ops)}"})
+                        break
+                if errors and errors[-1].get("code") == "comparator_mismatch" and errors[-1].get("id") == owner_id:
+                    continue
             ok += 1
         return ok
 
@@ -138,7 +152,7 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
             (errors if pedantic else warnings).append(msg)
         evs = n.get("evidence") or []
         ev_total += max(1, len(evs))
-        ev_ok += check_ev_list(nid, evs, "node")
+        ev_ok += check_ev_list(nid, evs, "node", claim_text=str(n.get("canonical_name") or ""))
 
         # Anti-overmerge check for generic terms across multiple sources
         cname = norm(n.get("canonical_name") or n.get("label") or "")
@@ -180,7 +194,7 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
             (errors if pedantic else warnings).append(msg)
         evs = e.get("evidence") or []
         ev_total += max(1, len(evs))
-        ev_ok += check_ev_list(eid, evs, "edge")
+        ev_ok += check_ev_list(eid, evs, "edge", claim_text=str(e.get("conditions") or ""))
 
     # Multi-source alignment & non-merge audit
     if len(sources) > 1 and not (merge_log or non_merge):

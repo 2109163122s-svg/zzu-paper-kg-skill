@@ -316,8 +316,35 @@ def main():
         warn_res = json.load(open(warn_res_p, encoding="utf-8"))
         assert warn_res["status"] == "success"
         assert any(c["name"] == "relation_schema_and_strength" and c["status"] == "warn" for c in warn_res["verification"]["checks"]), warn_res["verification"]["checks"]
+        assert "Extracted " in warn_res["notes"] and warn_res["notes"] != warn_res["status_reason"]
 
-    print("ALL 27 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
+        # 28. comparator_mismatch blocks flipped comparator (e.g. p > 0.05 vs source p < 0.05)
+        cmp_kg = json.loads(json.dumps(kg_ok))
+        cmp_kg["edges"][0]["conditions"] = "p > 0.05"
+        cmp_ev0 = cmp_kg["edges"][0]["evidence"][0]
+        cmp_ev0["quote"] = cmp_ev0["quote"].rstrip(".") + " (p < 0.05)"
+        cmp_corp = json.loads(open(corp_p, encoding="utf-8").read())
+        for b in cmp_corp["blocks"]:
+            if b.get("source_id") == cmp_ev0.get("source_id") and b.get("paragraph_id") == cmp_ev0.get("paragraph_id"):
+                b["text"] = b["text"].rstrip(".") + " (p < 0.05)."
+        cmp_corp_p = os.path.join(td, "cmp_corp.json")
+        json.dump(cmp_corp, open(cmp_corp_p, "w", encoding="utf-8"))
+        cmp_kg_p = os.path.join(td, "cmp_kg.json")
+        json.dump(cmp_kg, open(cmp_kg_p, "w", encoding="utf-8"))
+        cmp_qa = json.loads(run([sys.executable, os.path.join(SCRIPTS, "verify_kg.py"), cmp_corp_p, cmp_kg_p, "--strict"], expect_rc=1))
+        assert any(e["code"] == "comparator_mismatch" for e in cmp_qa["errors"]), cmp_qa["errors"]
+
+        # 29. examples/result.example.json schema sync guard (artifacts, _example_notice, checks, top-level keys)
+        ex_p = os.path.join(os.path.dirname(SCRIPTS), "examples", "result.example.json")
+        ex_d = json.load(open(ex_p, encoding="utf-8"))
+        assert "_example_notice" in ex_d and isinstance(ex_d.get("artifacts"), list) and len(ex_d["artifacts"]) >= 6
+        ex_check_names = {c["name"] for c in ex_d["verification"]["checks"]}
+        fin_check_names = {c["name"] for c in final_d["verification"]["checks"]}
+        assert ex_check_names == fin_check_names, f"Example checks drift: {ex_check_names ^ fin_check_names}"
+        required_core = {"case_id", "status", "case_status", "overall", "sources", "nodes", "edges", "queries", "merge_log", "non_merge_decisions", "artifacts", "qa_summary", "verification"}
+        assert required_core.issubset(set(ex_d.keys())), required_core - set(ex_d.keys())
+
+    print("ALL 29 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
     return 0
 
 

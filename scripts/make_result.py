@@ -253,7 +253,7 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
         "disambiguation": res["non_merge_decisions"],
         "answer": answers.get("answer") or res["status_reason"],
         "summary": answers.get("summary") or f"{len(res['nodes'])} nodes, {len(res['edges'])} edges, {len(res['queries'])} queries.",
-        "notes": answers.get("notes") or res["status_reason"],
+        "notes": answers.get("notes") or f"Extracted {len(res['nodes'])} nodes and {len(res['edges'])} edges across {len(res['sources'])} source(s); executed {len(res['queries'])} grounded queries ({len(res['merge_log'])} merge(s), {len(res['non_merge_decisions'])} non-merge decision(s)).",
     }
     for k, t in contract.items():
         if k in res and res[k] is not None:
