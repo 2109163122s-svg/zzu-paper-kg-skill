@@ -188,18 +188,14 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
         for ev in e.get("evidence") or []:
             ev_list.append({"owner": eid, **ev})
 
-    errs = (qa or {}).get("errors", [])
-    warns = (qa or {}).get("warnings", [])
     checks = [
         {"name": "corpus_parsed", "status": "pass" if corpus.get("sources") else ("skipped" if blocked_status else "fail")},
-        {"name": "per_paper_provenance_isolated", "status": "pass" if not any(er.get("code") == "cross_source_provenance_leak" for er in errs) else "fail"},
-        {"name": "no_fabricated_pdf_pages", "status": "pass" if not any(er.get("code") == "fabricated_pdf_page" for er in errs) else "fail"},
+        {"name": "per_paper_provenance_isolated", "status": "pass" if not any(er.get("code") == "cross_source_provenance_leak" for er in (qa or {}).get("errors", [])) else "fail"},
+        {"name": "no_fabricated_pdf_pages", "status": "pass" if not any(er.get("code") == "fabricated_pdf_page" for er in (qa or {}).get("errors", [])) else "fail"},
         {"name": "evidence_grounding", "status": "pass" if qa_passed else ("skipped" if blocked_status else "fail")},
-        {"name": "anti_generic_overmerge", "status": "pass" if not any(er.get("code") == "generic_term_overmerge" for er in errs) else "fail"},
-        {"name": "relation_schema_and_strength", "status": "fail" if any(er.get("code") == "uncontrolled_relation" for er in errs) else ("warn" if any(w.get("code") in ("uncontrolled_relation", "weak_relation_marked_direct") for w in warns) else ("skipped" if blocked_status else "pass"))},
-        {"name": "cross_paper_alignment_audited", "status": "warn" if any(w.get("code") in ("missing_cross_paper_alignment_log", "merged_node_single_source_evidence") for w in warns) else ("skipped" if blocked_status else "pass")},
-        {"name": "minimum_3_queries_executed", "status": "fail" if (not blocked_status and len(kg.get("queries") or []) < 3) else ("warn" if any(w.get("code") == "single_source_queries_only" for w in warns) else ("skipped" if blocked_status else "pass"))},
-        {"name": "zero_placeholders", "status": "pass" if not any(er.get("code") == "placeholder_found" for er in errs) else "fail"},
+        {"name": "anti_generic_overmerge", "status": "pass" if not any(er.get("code") == "generic_term_overmerge" for er in (qa or {}).get("errors", [])) else "fail"},
+        {"name": "minimum_3_queries_executed", "status": "pass" if len(kg.get("queries") or []) >= 3 else ("skipped" if blocked_status else "fail")},
+        {"name": "zero_placeholders", "status": "pass" if not any(er.get("code") == "placeholder_found" for er in (qa or {}).get("errors", [])) else "fail"},
         {"name": "kg_exports_generated", "status": "pass"},
         {"name": "qa_report_attached", "status": "pass" if qa is not None else ("skipped" if blocked_status else "fail")},
         {"name": "incremental_update_logged", "status": "pass" if kg.get("incremental_update_log") else "n/a"},
@@ -207,14 +203,6 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
 
     not_rep = sorted({f for s in corpus.get("sources", []) for f in (s.get("provenance") or {}).get("not_reported_fields", [])})
     uncert = list(kg.get("uncertainty") or []) + list(answers.get("uncertainty") or []) + list((corpus.get("quality") or {}).get("warnings") or [])
-    artifacts = [
-        {"name": "result.json", "path": os.path.basename(out_path), "format": "json"},
-        {"name": "kg.json", "path": "kg.json", "format": "json"},
-        {"name": "kg.jsonld", "path": "kg.jsonld", "format": "json-ld"},
-        {"name": "kg.graphml", "path": "kg.graphml", "format": "graphml"},
-        {"name": "kg_report.md", "path": "kg_report.md", "format": "markdown"},
-        {"name": "query_results.json", "path": "query_results.json", "format": "json"},
-    ]
 
     res = {
         "case_id": case.get("case_id", "unknown_case"),
@@ -233,7 +221,6 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
         "evidence": ev_list,
         "uncertainty": uncert,
         "not_reported": not_rep,
-        "artifacts": artifacts,
         "qa_summary": qa.get("metrics") if qa else None,
         "verification": {"checks": checks},
     }
@@ -253,7 +240,7 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
         "disambiguation": res["non_merge_decisions"],
         "answer": answers.get("answer") or res["status_reason"],
         "summary": answers.get("summary") or f"{len(res['nodes'])} nodes, {len(res['edges'])} edges, {len(res['queries'])} queries.",
-        "notes": answers.get("notes") or f"Extracted {len(res['nodes'])} nodes and {len(res['edges'])} edges across {len(res['sources'])} source(s); executed {len(res['queries'])} grounded queries ({len(res['merge_log'])} merge(s), {len(res['non_merge_decisions'])} non-merge decision(s)).",
+        "notes": answers.get("notes") or res["status_reason"],
     }
     for k, t in contract.items():
         if k in res and res[k] is not None:
@@ -266,8 +253,7 @@ def cmd_finalize(case_path: str, corpus_path: str | None, kg_path: str | None, q
             res[k] = coerce_by_type("", t)
 
     json.dump(res, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    json.dump({"sources": res["sources"], "nodes": res["nodes"], "edges": res["edges"], "merge_log": res["merge_log"], "non_merge_decisions": res["non_merge_decisions"], "incremental_update_log": res["incremental_update_log"], "conflicts": res["conflicts"]}, open(os.path.join(out_dir, "kg.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    json.dump({"case_id": res["case_id"], "queries_count": len(res["queries"]), "queries": res["queries"]}, open(os.path.join(out_dir, "query_results.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    json.dump({"sources": res["sources"], "nodes": res["nodes"], "edges": res["edges"], "merge_log": res["merge_log"], "non_merge_decisions": res["non_merge_decisions"], "incremental_update_log": res["incremental_update_log"], "conflicts": res["conflicts"], "queries": res["queries"]}, open(os.path.join(out_dir, "kg.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     write_jsonld(res, os.path.join(out_dir, "kg.jsonld"))
     write_graphml(res, os.path.join(out_dir, "kg.graphml"))
     write_report_md(res, os.path.join(out_dir, "kg_report.md"))

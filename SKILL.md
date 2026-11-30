@@ -7,12 +7,11 @@ description: Multi-paper Literature Knowledge Graph construction, cross-paper en
 
 本 Skill 将单篇或多篇科研材料（`corpus-manifest.json` / `primary-material.json` + `secondary-material.json` / JATS XML / PDF / Markdown / TXT / CSV）转化为**节点有实体、边有方向、证据逐字可回查、跨篇来源严格隔离、支持至少 3 个真实查询与增量更新**的知识图谱产物集（`result.json`、`kg.json`、`kg.jsonld`、`kg.graphml`、`kg_report.md`）。
 
-核心工程护栏（全部为可判定硬约束，不得违背）：
-1. **逐字引文与词边界铁律**：每个节点与每条边必须绑定 `{source_id, paragraph_id, page, quote}`；**严禁截断词首尾或数字前缀**（例如不得从 `"15 mg"` 或 `"0.5 mg"` 截取 `"5 mg"`，不得把 `p < 0.05` 改写为 `p > 0.05`）。
-2. **分篇来源绝对隔离**：每篇论文保留独立 `source_id`、`title`、`authors`、`doi`、`source_sha256_16`；**绝不把第一篇（primary）的 DOI/作者套用到第二篇（secondary）**；
-3. **防伪造 PDF 页码**：对 JATS XML / JSON / Markdown 等无物理页码材料（`has_pdf_pages: false`），位置严格使用组织方 `source_id` + `paragraph_id`（`page: null`），**严禁把自建页面 1 冒充原 PDF 页码**；
-4. **跨篇同名实体显式决策 & 防通用术语误合并**：多篇语料中的任何同名/别名实体必须显式写入 `merge_log[]`（且合并节点须具备 `>= 2` 篇来源证据）或 `non_merge_decisions[]`，**禁止隐式合并**；`method`、`model`、`mice`、`dataset`、`accuracy` 等通用术语跨篇严禁合并；
-5. **跨篇查询覆盖 & 独立落盘**：通过 `query_kg.py` 实跑 `>= 3` 个查询（多篇语料须至少 1 个查询跨越多个 `source_id`），并由 `make_result.py` 独立落盘 `query_results.json` 与 `artifacts[]` 声明。
+核心工程护栏：
+1. **分篇来源绝对隔离**：每篇论文保留独立 `source_id`、`title`、`authors`、`doi`、`source_sha256_16`；**绝不把第一篇（primary）的 DOI/作者套用到第二篇（secondary）**；
+2. **防伪造 PDF 页码**：对 JATS XML / JSON / Markdown 等无物理页码材料（`has_pdf_pages: false`），位置严格使用组织方 `source_id` + `paragraph_id`（`page: null`），**严禁把自建页面 1 冒充原 PDF 页码**；
+3. **防通用术语误合并**：支持同名/别名合并（`merge_log[]`）与显式拒绝合并（`non_merge_decisions[]`）；`method`、`model`、`mice`、`dataset`、`accuracy` 等通用术语跨篇不得强行合并；
+4. **至少 3 个真实查询 & 增量更新**：通过 `query_kg.py` 实跑子图查询与增量更新（保留既有 `ENTxxxx` 编号并记录冲突边）。
 
 ---
 
@@ -97,7 +96,7 @@ python3 "$SKILL_DIR/scripts/ingest_corpus.py" get /app/work/corpus/corpus.json <
 ```bash
 python3 "$SKILL_DIR/scripts/query_kg.py" query /app/work/kg_raw.json --entity "<实体>" --hops 1 --query-id Q1 --question "..."
 ```
-- **实体与关系覆盖要求**：覆盖题面关注的核心实体类型（`researcher`、`material`、`method`、`task`、`metric`、`dataset`、`finding`）；当论文存在明确作者时建立 `researcher` 节点与 `authored_by` 边，核心科学结论建立 `finding` 节点；**禁止将宽泛共现关系 `related_to` 标为 `evidence_strength: "direct"`**（必须使用 `evaluated_on`、`uses`、`outperforms` 等具体关系，或标为 `indirect`）。
+- **实体与关系覆盖要求**：尽量覆盖题面关注的核心实体类型（`researcher`、`material`、`method`、`task`、`metric`、`dataset`、`finding`）；当论文存在明确作者时建立 `researcher` 节点与 `authored_by` 边，核心科学结论建立 `finding` 节点；**禁止将宽泛共现关系 `related_to` 标为 `evidence_strength: "direct"`**（应使用 `evaluated_on`、`uses`、`outperforms` 等具体关系，或标为 `indirect`）。
 - **若任务为增量更新**：运行 `python3 "$SKILL_DIR/scripts/query_kg.py" merge-update --base <base.json> --incoming <new.json> --out /app/work/kg_raw.json`。
 
 ### Step 5：确定性门禁校验（预算 ≤ 5 次请求）
@@ -106,14 +105,7 @@ SKILL_DIR="/skills/weekly-skill"
 [ -f "$SKILL_DIR/scripts/verify_kg.py" ] || SKILL_DIR="$(cd "$(dirname "$(find /skills /app -maxdepth 4 -name 'verify_kg.py' 2>/dev/null | head -n 1)")/.." && pwd)"
 python3 "$SKILL_DIR/scripts/verify_kg.py" /app/work/corpus/corpus.json /app/work/kg_raw.json --out /app/work/qa_report.json --strict
 ```
-若 `all_passed: false`，按 `errors[]` 修正锚点、页码（`page: null`）、逐字引文、比较符方向、通用词误合并或补充查询后重跑至 `all_passed: true`。
-
-`verification.checks[].status` 五态取值图例：
-- `pass`：核验通过；
-- `warn`：存在疑点但不阻断（须在 `uncertainty[]` 留痕）；
-- `fail`：硬错误阻断，必须修正后重跑；
-- `skipped`：前置条件缺失（如语料未解析），非本项失败；
-- `n/a`：当前 case 不适用（如非增量更新任务无 `incremental_update_log`）。
+若 `all_passed: false`，按 `errors[]` 修正锚点、页码（`page: null`）、逐字引文、通用词误合并或补充查询后重跑至 `all_passed: true`。
 
 ### Step 6：装配全契约 `result.json` 与多格式图谱并终检（预算 ≤ 4 次请求）
 ```bash

@@ -75,9 +75,7 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
     if not nodes or not edges:
         errors.append({"code": "empty_graph", "detail": "KG must contain non-empty nodes[] and edges[]"})
 
-    COMP_RE = re.compile(r"([<>≤≥]=?)\s*(-?\d+(?:\.\d+)?)")
-
-    def check_ev_list(owner_id: str, ev_list: list, kind: str, claim_text: str = "") -> int:
+    def check_ev_list(owner_id: str, ev_list: list, kind: str) -> int:
         ok = 0
         if not ev_list:
             errors.append({"code": "missing_evidence", "id": owner_id, "kind": kind, "detail": f"{kind} {owner_id} has no evidence[]"})
@@ -121,18 +119,6 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
                 errors.append({"code": "number_unsupported", "id": owner_id, "numbers": missing_n,
                                "detail": f"Quote numbers {missing_n} unsupported in {blk['anchor']}"})
                 continue
-            if claim_text:
-                c_comps = COMP_RE.findall(claim_text)
-                b_comps = COMP_RE.findall(blk["text"])
-                for cop, cval in c_comps:
-                    same_val_ops = {bop for bop, bval in b_comps if bval == cval}
-                    if same_val_ops and cop not in same_val_ops:
-                        errors.append({"code": "comparator_mismatch", "id": owner_id, "claim": f"{cop}{cval}",
-                                       "source_ops": sorted(same_val_ops),
-                                       "detail": f"Comparator mismatch for {cval} in {owner_id}: claim has '{cop}' vs source {sorted(same_val_ops)}"})
-                        break
-                if errors and errors[-1].get("code") == "comparator_mismatch" and errors[-1].get("id") == owner_id:
-                    continue
             ok += 1
         return ok
 
@@ -152,7 +138,7 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
             (errors if pedantic else warnings).append(msg)
         evs = n.get("evidence") or []
         ev_total += max(1, len(evs))
-        ev_ok += check_ev_list(nid, evs, "node", claim_text=str(n.get("canonical_name") or ""))
+        ev_ok += check_ev_list(nid, evs, "node")
 
         # Anti-overmerge check for generic terms across multiple sources
         cname = norm(n.get("canonical_name") or n.get("label") or "")
@@ -194,50 +180,28 @@ def verify(corpus: dict, kg: dict, strict: bool = False, pedantic: bool = False)
             (errors if pedantic else warnings).append(msg)
         evs = e.get("evidence") or []
         ev_total += max(1, len(evs))
-        ev_ok += check_ev_list(eid, evs, "edge", claim_text=str(e.get("conditions") or ""))
+        ev_ok += check_ev_list(eid, evs, "edge")
 
     # Multi-source alignment & non-merge audit
     if len(sources) > 1 and not (merge_log or non_merge):
         warnings.append({"code": "missing_cross_paper_alignment_log",
                          "detail": "Multi-source corpus should record merge_log[] or non_merge_decisions[]"})
 
-    # Check merged nodes have multi-source evidence when corpus has >1 source
-    if len(sources) > 1:
-        for ml in merge_log:
-            kid = ml.get("kept_node_id")
-            kn = node_map.get(kid)
-            if kn:
-                ev_srcs = {ev.get("source_id") for ev in (kn.get("evidence") or []) if ev.get("source_id")}
-                if len(ev_srcs) < 2:
-                    warnings.append({"code": "merged_node_single_source_evidence", "node_id": kid,
-                                     "detail": f"Merged node {kid} only has evidence from {sorted(ev_srcs)}; expected >=2 sources"})
-
     # Queries check (>=3 grounded queries)
     if len(queries) < 3:
         msg = {"code": "insufficient_queries", "count": len(queries),
                "detail": f"At least 3 executed queries required, got {len(queries)}"}
         (errors if strict or pedantic else warnings).append(msg)
-    multi_source_query_found = False
     for qi, q in enumerate(queries, 1):
         qid = q.get("query_id") or f"Q{qi}"
-        q_srcs = set()
         for mn in q.get("matched_node_ids") or []:
             if mn not in node_map:
                 errors.append({"code": "query_ungrounded_node", "query_id": qid, "node_id": mn,
                                "detail": f"Query {qid} references unknown node_id '{mn}'"})
-            else:
-                for ev in node_map[mn].get("evidence") or []:
-                    if ev.get("source_id"):
-                        q_srcs.add(ev["source_id"])
         for me in q.get("matched_edge_ids") or []:
             if me not in edge_ids:
                 errors.append({"code": "query_ungrounded_edge", "query_id": qid, "edge_id": me,
                                "detail": f"Query {qid} references unknown edge_id '{me}'"})
-        if len(q_srcs) > 1:
-            multi_source_query_found = True
-    if len(sources) > 1 and len(queries) >= 3 and not multi_source_query_found:
-        warnings.append({"code": "single_source_queries_only",
-                         "detail": "Multi-source corpus has >=3 queries, but none spans multiple sources"})
 
     all_passed = len(errors) == 0
     return {

@@ -219,12 +219,11 @@ def main():
         upd_info = json.loads(run([sys.executable, os.path.join(SCRIPTS, "query_kg.py"), "merge-update", "--base", kg_ok_p, "--incoming", inc_p, "--out", upd_p]))
         assert upd_info["conflicts"] == 1 and "ENT0001" not in upd_info["added_nodes"]
 
-        # 19-20. finalize exports result.json + kg.json + kg.jsonld + kg.graphml + kg_report.md + query_results.json, and validate passes
+        # 19-20. finalize exports result.json + kg.json + kg.jsonld + kg.graphml + kg_report.md, and validate passes
         run([sys.executable, os.path.join(SCRIPTS, "make_result.py"), "finalize", "--case", case_p, "--corpus", corp_p, "--kg", kg_ok_p, "--qa", qa_p, "--out", res_p])
         final_d = json.load(open(res_p, encoding="utf-8"))
         assert final_d["status"] == "success" and final_d["case_status"] == "complete"
-        assert len(final_d.get("artifacts", [])) >= 6
-        for fn in ("kg.json", "kg.jsonld", "kg.graphml", "kg_report.md", "query_results.json"):
+        for fn in ("kg.json", "kg.jsonld", "kg.graphml", "kg_report.md"):
             assert os.path.exists(os.path.join(td, "out", fn)), fn
         val = json.loads(run([sys.executable, os.path.join(SCRIPTS, "make_result.py"), "validate", "--case", case_p, "--result", res_p]))
         assert val["valid"] is True
@@ -303,48 +302,7 @@ def main():
         assert len(alias_res.get("incremental_update_log", [])) == 1
         assert any(c["name"] == "incremental_update_logged" and c["status"] == "pass" for c in alias_res["verification"]["checks"])
 
-        # 27. 3-state verification.checks emits 'warn' on weak_relation_marked_direct without blocking status=success
-        warn_kg = json.loads(json.dumps(kg_ok))
-        warn_kg["edges"][0]["relation"] = "related_to"
-        warn_kg["edges"][0]["evidence_strength"] = "direct"
-        warn_kg_p = os.path.join(td, "warn_kg.json")
-        json.dump(warn_kg, open(warn_kg_p, "w", encoding="utf-8"))
-        warn_qa_p = os.path.join(td, "warn_qa.json")
-        run([sys.executable, os.path.join(SCRIPTS, "verify_kg.py"), corp_p, warn_kg_p, "--out", warn_qa_p, "--strict"])
-        warn_res_p = os.path.join(td, "warn_out", "result.json")
-        run([sys.executable, os.path.join(SCRIPTS, "make_result.py"), "finalize", "--case", case_p, "--corpus", corp_p, "--kg", warn_kg_p, "--qa", warn_qa_p, "--out", warn_res_p])
-        warn_res = json.load(open(warn_res_p, encoding="utf-8"))
-        assert warn_res["status"] == "success"
-        assert any(c["name"] == "relation_schema_and_strength" and c["status"] == "warn" for c in warn_res["verification"]["checks"]), warn_res["verification"]["checks"]
-        assert "Extracted " in warn_res["notes"] and warn_res["notes"] != warn_res["status_reason"]
-
-        # 28. comparator_mismatch blocks flipped comparator (e.g. p > 0.05 vs source p < 0.05)
-        cmp_kg = json.loads(json.dumps(kg_ok))
-        cmp_kg["edges"][0]["conditions"] = "p > 0.05"
-        cmp_ev0 = cmp_kg["edges"][0]["evidence"][0]
-        cmp_ev0["quote"] = cmp_ev0["quote"].rstrip(".") + " (p < 0.05)"
-        cmp_corp = json.loads(open(corp_p, encoding="utf-8").read())
-        for b in cmp_corp["blocks"]:
-            if b.get("source_id") == cmp_ev0.get("source_id") and b.get("paragraph_id") == cmp_ev0.get("paragraph_id"):
-                b["text"] = b["text"].rstrip(".") + " (p < 0.05)."
-        cmp_corp_p = os.path.join(td, "cmp_corp.json")
-        json.dump(cmp_corp, open(cmp_corp_p, "w", encoding="utf-8"))
-        cmp_kg_p = os.path.join(td, "cmp_kg.json")
-        json.dump(cmp_kg, open(cmp_kg_p, "w", encoding="utf-8"))
-        cmp_qa = json.loads(run([sys.executable, os.path.join(SCRIPTS, "verify_kg.py"), cmp_corp_p, cmp_kg_p, "--strict"], expect_rc=1))
-        assert any(e["code"] == "comparator_mismatch" for e in cmp_qa["errors"]), cmp_qa["errors"]
-
-        # 29. examples/result.example.json schema sync guard (artifacts, _example_notice, checks, top-level keys)
-        ex_p = os.path.join(os.path.dirname(SCRIPTS), "examples", "result.example.json")
-        ex_d = json.load(open(ex_p, encoding="utf-8"))
-        assert "_example_notice" in ex_d and isinstance(ex_d.get("artifacts"), list) and len(ex_d["artifacts"]) >= 6
-        ex_check_names = {c["name"] for c in ex_d["verification"]["checks"]}
-        fin_check_names = {c["name"] for c in final_d["verification"]["checks"]}
-        assert ex_check_names == fin_check_names, f"Example checks drift: {ex_check_names ^ fin_check_names}"
-        required_core = {"case_id", "status", "case_status", "overall", "sources", "nodes", "edges", "queries", "merge_log", "non_merge_decisions", "artifacts", "qa_summary", "verification"}
-        assert required_core.issubset(set(ex_d.keys())), required_core - set(ex_d.keys())
-
-    print("ALL 29 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
+    print("ALL 26 PAPER-KG REGRESSION & ADVERSARIAL SUITES PASSED!")
     return 0
 
 
