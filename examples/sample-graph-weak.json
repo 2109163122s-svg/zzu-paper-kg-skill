@@ -1,0 +1,256 @@
+{
+  "case_id": "SAMPLE-case-001",
+  "do_not_merge": [
+    {
+      "label_a": "column chromatography (CC)",
+      "label_b": "column chromatography (CC)",
+      "reason": "Same generic method term in both papers, but different method instances applied to different samples (R1 river water in paper A vs S2 soil in paper B) under different conditions; kept as separate nodes n002 (paper A) and n003 (paper B). The alias 'CC' is shared only as a surface form within each paper."
+    },
+    {
+      "label_a": "river water sample R1",
+      "label_b": "soil sample S2",
+      "reason": "Different physical samples from different sites (R1 river water vs S2 soil) in different papers; the shared method term 'column chromatography (CC)' does not make them the same sample. Sources: sample-paper-a/a-p1 vs sample-paper-b/b-p1."
+    },
+    {
+      "label_a": "92% recovery (sample R1)",
+      "label_b": "71% recovery (sample S2)",
+      "reason": "Different numbers on different samples under different conditions; incomparable, not a contradiction. Sources: sample-paper-a/a-p2 vs sample-paper-b/b-p2."
+    }
+  ],
+  "edges": [
+    {
+      "condition": "sample R1, river water",
+      "evidence": {
+        "paragraph_id": "a-p2",
+        "quote": "Column chromatography (CC) separated the target compound with 92% recovery on sample R1.",
+        "source_id": "sample-paper-a"
+      },
+      "id": "e01",
+      "relation": "uses",
+      "source": "n004",
+      "strength": "direct_quote",
+      "target": "n002"
+    },
+    {
+      "condition": "sample R1, river water",
+      "evidence": {
+        "paragraph_id": "a-p2",
+        "quote": "Column chromatography (CC) separated the target compound with 92% recovery on sample R1.",
+        "source_id": "sample-paper-a"
+      },
+      "id": "e02",
+      "relation": "reports",
+      "source": "n001",
+      "strength": "direct_quote",
+      "target": "n005"
+    },
+    {
+      "condition": "sample S2, soil",
+      "evidence": {
+        "paragraph_id": "b-p2",
+        "quote": "Column chromatography (CC) separated the target compound with 71% recovery on sample S2.",
+        "source_id": "sample-paper-b"
+      },
+      "id": "e03",
+      "relation": "uses",
+      "source": "n006",
+      "strength": "direct_quote",
+      "target": "n003"
+    },
+    {
+      "condition": "sample S2, soil",
+      "evidence": {
+        "paragraph_id": "b-p2",
+        "quote": "Column chromatography (CC) separated the target compound with 71% recovery on sample S2.",
+        "source_id": "sample-paper-b"
+      },
+      "id": "e04",
+      "relation": "reports",
+      "source": "n007",
+      "strength": "direct_quote",
+      "target": "n008"
+    },
+    {
+      "id": "e05",
+      "source": "n005",
+      "target": "n008",
+      "relation": "supports",
+      "condition": "different samples (R1 river water vs S2 soil)",
+      "strength": "inferred_weak",
+      "evidence": {
+        "source_id": "sample-paper-a",
+        "paragraph_id": "a-p2",
+        "quote": "Column chromatography (CC) separated the target compound with 92% recovery on sample R1."
+      }
+    }
+  ],
+  "merge_log": [
+    {
+      "aliases": [
+        "column chromatography (CC)",
+        "CC"
+      ],
+      "basis": "Paper A defines the abbreviation in its own text: 'column chromatography (CC)'. Paper B uses the same expansion for the same method term, but the two method instances are kept as separate nodes (n002 vs n003) because they were applied to different samples under different conditions; only the surface-form aliasing within each paper is recorded here.",
+      "canonical_label": "column chromatography (CC)",
+      "paragraph_id": "a-p1",
+      "source_id": "sample-paper-a"
+    }
+  ],
+  "nodes": [
+    {
+      "aliases": [
+        "CC"
+      ],
+      "id": "n001",
+      "label": "A. Sample",
+      "paragraph_id": "a-p1",
+      "quote": "We study river water samples from Site R1.",
+      "source_id": "sample-paper-a",
+      "type": "researcher",
+      "voice": "authors_own"
+    },
+    {
+      "aliases": [],
+      "id": "n002",
+      "label": "column chromatography (CC)",
+      "paragraph_id": "a-p1",
+      "quote": "The method used is column chromatography (CC).",
+      "source_id": "sample-paper-a",
+      "type": "method",
+      "voice": "authors_own"
+    },
+    {
+      "aliases": [],
+      "id": "n003",
+      "label": "column chromatography (CC)",
+      "paragraph_id": "b-p1",
+      "quote": "The method used is column chromatography (CC).",
+      "source_id": "sample-paper-b",
+      "type": "method",
+      "voice": "authors_own"
+    },
+    {
+      "aliases": [],
+      "id": "n004",
+      "label": "river water sample R1",
+      "paragraph_id": "a-p1",
+      "quote": "We study river water samples from Site R1.",
+      "source_id": "sample-paper-a",
+      "type": "material",
+      "voice": "authors_own"
+    },
+    {
+      "aliases": [],
+      "id": "n005",
+      "label": "92% recovery on sample R1",
+      "paragraph_id": "a-p2",
+      "quote": "Column chromatography (CC) separated the target compound with 92% recovery on sample R1.",
+      "source_id": "sample-paper-a",
+      "type": "conclusion",
+      "voice": "authors_own"
+    },
+    {
+      "aliases": [],
+      "id": "n006",
+      "label": "soil sample S2",
+      "paragraph_id": "b-p1",
+      "quote": "We study soil samples from Site S2.",
+      "source_id": "sample-paper-b",
+      "type": "material",
+      "voice": "authors_own"
+    },
+    {
+      "aliases": [],
+      "id": "n007",
+      "label": "C. Demo",
+      "paragraph_id": "b-p1",
+      "quote": "We study soil samples from Site S2.",
+      "source_id": "sample-paper-b",
+      "type": "researcher",
+      "voice": "authors_own"
+    },
+    {
+      "aliases": [],
+      "id": "n008",
+      "label": "71% recovery on sample S2",
+      "paragraph_id": "b-p2",
+      "quote": "Column chromatography (CC) separated the target compound with 71% recovery on sample S2.",
+      "source_id": "sample-paper-b",
+      "type": "conclusion",
+      "voice": "authors_own"
+    }
+  ],
+  "note": "SAMPLE GRAPH ONLY -- weak-edge fixture for the v1.2 E9 check. Built from sample-graph.json plus one inferred_weak edge e05 (n005 -supports-> n008). NOT an official case result. validate_graph.py must FAIL with E9 because stored query q4 cites e05; query_graph.py must EXCLUDE e05 from every answer.",
+  "queries": [
+    {
+      "answer": "2 edge(s) incident to 'river water sample R1'.",
+      "edge_ids": [
+        "e01"
+      ],
+      "id": "q1",
+      "node_ids": [
+        "n004",
+        "n002"
+      ],
+      "question": "Which methods does paper 1 use on its sample, and what evidence supports each use?",
+      "unanswerable": ""
+    },
+    {
+      "answer": "Different objects: kept as separate nodes. Reason: Different physical samples from different sites (R1 river water vs S2 soil) in different papers; the shared method term 'column chromatography (CC)' does not make them the same sample.",
+      "edge_ids": [],
+      "id": "q3",
+      "node_ids": [
+        "n004",
+        "n006"
+      ],
+      "question": "Do the two papers study the same sample, or different ones?",
+      "unanswerable": ""
+    },
+    {
+      "answer": "0 edge(s) with relation 'outperforms'.",
+      "edge_ids": [],
+      "id": "q2",
+      "node_ids": [],
+      "question": "Which outperforms relations exist, on what metric and under what conditions?",
+      "unanswerable": "No 'outperforms' relation in the graph; do not infer one from co-occurrence."
+    },
+    {
+      "id": "q4",
+      "question": "Does the paper A conclusion support the paper B conclusion?",
+      "answer": "1 edge(s) with relation 'supports'.",
+      "node_ids": [
+        "n005",
+        "n008"
+      ],
+      "edge_ids": [
+        "e05"
+      ],
+      "unanswerable": ""
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "A. Sample",
+        "B. Test"
+      ],
+      "doi": "10.0000/sample-a",
+      "licence": "CC-BY-4.0 (sample)",
+      "source_id": "sample-paper-a",
+      "title": "Sample paper A: chromatography of river water"
+    },
+    {
+      "authors": [
+        "C. Demo"
+      ],
+      "doi": "10.0000/sample-b",
+      "licence": "CC-BY-4.0 (sample)",
+      "source_id": "sample-paper-b",
+      "title": "Sample paper B: chromatography of soil"
+    }
+  ],
+  "unreported": [
+    "Neither sample paper reports a detection limit; not inferred.",
+    "The two recovery numbers (92% vs 71%) are on different samples and are not combined into one conclusion."
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "q1",
+    "kind": "by_relation",
+    "question": "Which supports relations exist, and what evidence backs each one?",
+    "relation": "supports"
+  },
+  {
+    "id": "q2",
+    "kind": "neighbors",
+    "question": "Which relations touch the paper A conclusion, and what evidence supports each?",
+    "node_label": "92% recovery on sample R1"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "note": "SAMPLE INPUT ONLY -- v2: the v1 sample papers plus invented paper C, to test incremental update. NOT a real paper, NOT an official case. DOI 10.0000/sample-c is a placeholder.",
+  "papers": [
+    {
+      "authors": [
+        "D. Check"
+      ],
+      "doi": "10.0000/sample-c",
+      "licence": "CC-BY-4.0 (sample)",
+      "paragraphs": [
+        {
+          "id": "c-p0",
+          "text": "Author: D. Check."
+        },
+        {
+          "id": "c-p1",
+          "text": "We re-measured river water sample R1 from Site R1. The method used is column chromatography (CC)."
+        },
+        {
+          "id": "c-p2",
+          "text": "Column chromatography (CC) separated the target compound with 85% recovery on sample R1, unlike the 92% reported by Sample et al. for the same sample."
+        }
+      ],
+      "source_id": "sample-paper-c",
+      "title": "Sample paper C: re-measurement of river water sample R1"
+    }
+  ]
+}

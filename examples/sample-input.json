@@ -1,0 +1,52 @@
+{
+  "note": "SAMPLE INPUT ONLY -- invented by the builder to test the scripts. NOT a real paper, NOT an official case, NOT evidence about any real publication. DOIs 10.0000/sample-a and 10.0000/sample-b are placeholders.",
+  "papers": [
+    {
+      "authors": [
+        "A. Sample",
+        "B. Test"
+      ],
+      "doi": "10.0000/sample-a",
+      "licence": "CC-BY-4.0 (sample)",
+      "paragraphs": [
+        {
+          "id": "a-p0",
+          "text": "Authors: A. Sample and B. Test."
+        },
+        {
+          "id": "a-p1",
+          "text": "We study river water samples from Site R1. The method used is column chromatography (CC)."
+        },
+        {
+          "id": "a-p2",
+          "text": "Column chromatography (CC) separated the target compound with 92% recovery on sample R1."
+        }
+      ],
+      "source_id": "sample-paper-a",
+      "title": "Sample paper A: chromatography of river water"
+    },
+    {
+      "authors": [
+        "C. Demo"
+      ],
+      "doi": "10.0000/sample-b",
+      "licence": "CC-BY-4.0 (sample)",
+      "paragraphs": [
+        {
+          "id": "b-p0",
+          "text": "Author: C. Demo."
+        },
+        {
+          "id": "b-p1",
+          "text": "We study soil samples from Site S2. The method used is column chromatography (CC)."
+        },
+        {
+          "id": "b-p2",
+          "text": "Column chromatography (CC) separated the target compound with 71% recovery on sample S2."
+        }
+      ],
+      "source_id": "sample-paper-b",
+      "title": "Sample paper B: chromatography of soil"
+    }
+  ]
+}
